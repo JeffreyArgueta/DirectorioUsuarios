@@ -6,31 +6,32 @@
     android:padding="20dp">
 
     <com.google.android.material.textfield.TextInputLayout
-        android:id="@+id/tilNombre"
+        android:id="@+id/tilTitulo"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="@string/etiqueta_nombre">
+        android:hint="@string/etiqueta_titulo">
 
         <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/edtNombre"
+            android:id="@+id/edtTitulo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:imeOptions="actionNext"
-            android:inputType="textCapWords" />
+            android:inputType="textCapSentences" />
     </com.google.android.material.textfield.TextInputLayout>
 
     <com.google.android.material.textfield.TextInputLayout
-        android:id="@+id/tilApellido"
+        android:id="@+id/tilContenido"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
-        android:hint="@string/etiqueta_apellido">
+        android:hint="@string/etiqueta_contenido">
 
         <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/edtApellido"
+            android:id="@+id/edtContenido"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:imeOptions="actionDone"
-            android:inputType="textCapWords" />
+            android:gravity="top"
+            android:inputType="textMultiLine|textCapSentences"
+            android:minLines="3" />
     </com.google.android.material.textfield.TextInputLayout>
 </LinearLayout>

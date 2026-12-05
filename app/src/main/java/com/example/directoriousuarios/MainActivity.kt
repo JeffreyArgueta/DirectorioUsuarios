@@ -18,7 +18,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.directoriousuarios.adaptadores.AdaptadorPublicacion
 import com.example.directoriousuarios.databinding.ActivityMainBinding
-import com.example.directoriousuarios.databinding.DialogCrearUsuarioBinding
+import com.example.directoriousuarios.databinding.DialogCrearPublicacionBinding
 import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
@@ -59,9 +59,9 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun mostrarDialogoCrear() {
-        val dialogBinding = DialogCrearUsuarioBinding.inflate(layoutInflater)
+        val dialogBinding = DialogCrearPublicacionBinding.inflate(layoutInflater)
         val dialogo = AlertDialog.Builder(this)
-            .setTitle(R.string.crear_usuario)
+            .setTitle(R.string.crear_publicacion)
             .setView(dialogBinding.root)
             .setPositiveButton(R.string.guardar, null)
             .setNegativeButton(R.string.cancelar, null)
@@ -69,22 +69,22 @@ class MainActivity : AppCompatActivity() {
         dialogo.show()
 
         dialogo.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
-            val nombre = (dialogBinding.edtNombre.text?.toString() ?: "").trim()
-            val apellido = (dialogBinding.edtApellido.text?.toString() ?: "").trim()
-            dialogBinding.tilNombre.error = null
-            dialogBinding.tilApellido.error = null
+            val titulo = (dialogBinding.edtTitulo.text?.toString() ?: "").trim()
+            val contenido = (dialogBinding.edtContenido.text?.toString() ?: "").trim()
+            dialogBinding.tilTitulo.error = null
+            dialogBinding.tilContenido.error = null
 
-            if (nombre.isEmpty()) {
-                dialogBinding.tilNombre.error = getString(R.string.campo_requerido)
+            if (titulo.isEmpty()) {
+                dialogBinding.tilTitulo.error = getString(R.string.campo_requerido)
             }
-            if (apellido.isEmpty()) {
-                dialogBinding.tilApellido.error = getString(R.string.campo_requerido)
+            if (contenido.isEmpty()) {
+                dialogBinding.tilContenido.error = getString(R.string.campo_requerido)
             }
-            if (nombre.isEmpty() || apellido.isEmpty()) {
+            if (titulo.isEmpty() || contenido.isEmpty()) {
                 return@setOnClickListener
             }
 
-            viewModel.crear(nombre, apellido)
+            viewModel.crear(titulo, contenido)
             dialogo.dismiss()
         }
     }
@@ -178,7 +178,7 @@ class MainActivity : AppCompatActivity() {
             }
             is EstadoCreacion.Creado -> {
                 guardando = false
-                Toast.makeText(this, getString(R.string.usuario_creado, estado.id), Toast.LENGTH_LONG).show()
+                Toast.makeText(this, getString(R.string.publicacion_creada, estado.id), Toast.LENGTH_LONG).show()
                 viewModel.consumirCreacion()
             }
             is EstadoCreacion.Fallo -> {

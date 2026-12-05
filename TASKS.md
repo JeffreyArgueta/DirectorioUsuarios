@@ -29,16 +29,16 @@ Leyenda: `[ ]` pendiente. Puntos entre paréntesis = requerimiento de `SPEC.md`.
 - [ ] T3.6 Probar: el detalle coincide con la fila tocada; id inválido no rompe; error de red muestra Toast.
 
 ## Fase 4 – Búsqueda (RF4, 1.5 pts)
-- [ ] T4.1 `PublicacionesViewModel.buscar()` usa `posts/search?q=` (vacío → listado).
-- [ ] T4.2 Confirmar botón «Buscar», `IME_ACTION_SEARCH`, cierre del teclado y deshabilitado durante la carga.
+- [x] T4.1 `PublicacionesViewModel.buscar()` usa `posts/search?q=` (vacío → listado).
+- [x] T4.2 Confirmar botón «Buscar», `IME_ACTION_SEARCH`, cierre del teclado y deshabilitado durante la carga.
 - [ ] T4.3 Probar: «love», «zzzz», vacío, tecla de búsqueda, modo avión.
 
 ## Fase 5 – Crear (RF5, 1 pt)
-- [ ] T5.1 Crear `dialog_crear_publicacion.xml` (`tilTitulo/edtTitulo`, `tilContenido/edtContenido` multilínea) y borrar `dialog_crear_usuario.xml`.
-- [ ] T5.2 Strings: `crear_publicacion`, `publicacion_creada` («Publicación creada con id %1$d»); actualizar `contentDescription` del FAB.
-- [ ] T5.3 `PublicacionesViewModel.crear(titulo, contenido)` envía `NuevaPublicacion(titulo, contenido, 1)`.
-- [ ] T5.4 `MainActivity.mostrarDialogoCrear()`: validar ambos campos con `trim()`, errores en los `TextInputLayout`, diálogo abierto si hay error.
-- [ ] T5.5 Toast con el id devuelto y aviso de un solo uso (`consumirCreacion()`).
+- [x] T5.1 Crear `dialog_crear_publicacion.xml` (`tilTitulo/edtTitulo`, `tilContenido/edtContenido` multilínea) y borrar `dialog_crear_usuario.xml`.
+- [x] T5.2 Strings: `crear_publicacion`, `publicacion_creada` («Publicación creada con id %1$d»); actualizar `contentDescription` del FAB.
+- [x] T5.3 `PublicacionesViewModel.crear(titulo, contenido)` envía `NuevaPublicacion(titulo, contenido, 1)`.
+- [x] T5.4 `MainActivity.mostrarDialogoCrear()`: validar ambos campos con `trim()`, errores en los `TextInputLayout`, diálogo abierto si hay error.
+- [x] T5.5 Toast con el id devuelto y aviso de un solo uso (`consumirCreacion()`).
 - [ ] T5.6 Probar: vacíos, un solo campo vacío, éxito (Toast con id), sin internet.
 
 ## Fase 6 – Comentarios en el detalle (RF7)
