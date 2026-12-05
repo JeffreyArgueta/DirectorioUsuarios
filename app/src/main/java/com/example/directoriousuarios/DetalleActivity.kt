@@ -11,6 +11,9 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.directoriousuarios.adaptadores.AdaptadorComentario
+import com.example.directoriousuarios.data.Comentario
 import com.example.directoriousuarios.data.Publicacion
 import com.example.directoriousuarios.databinding.ActivityDetalleBinding
 import kotlinx.coroutines.launch
@@ -18,6 +21,7 @@ import kotlinx.coroutines.launch
 class DetalleActivity : AppCompatActivity() {
     private lateinit var binding: ActivityDetalleBinding
     private val viewModel: DetalleViewModel by viewModels()
+    private val adaptadorComentarios = AdaptadorComentario()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -33,6 +37,8 @@ class DetalleActivity : AppCompatActivity() {
             return
         }
 
+        binding.rcvComentarios.layoutManager = LinearLayoutManager(this)
+        binding.rcvComentarios.adapter = adaptadorComentarios
         observarEstado()
         viewModel.cargar(id)
     }
@@ -87,6 +93,7 @@ class DetalleActivity : AppCompatActivity() {
                 binding.progreso.visibility = View.GONE
                 binding.grupoDetalle.visibility = View.VISIBLE
                 mostrarPublicacion(estado.publicacion)
+                mostrarComentarios(estado.publicacion, estado.comentarios)
             }
         }
     }
@@ -121,6 +128,26 @@ class DetalleActivity : AppCompatActivity() {
         }
 
         binding.txvUserId.text = texto(publicacion.userId?.toString())
+    }
+
+    private fun mostrarComentarios(publicacion: Publicacion?, comentarios: List<Comentario>) {
+        if (publicacion == null) {
+            binding.grupoComentarios.visibility = View.GONE
+            return
+        }
+
+        binding.grupoComentarios.visibility = View.VISIBLE
+        binding.txvEncabezadoComentarios.text =
+            getString(R.string.encabezado_comentarios, comentarios.size)
+        adaptadorComentarios.actualizarComentarios(comentarios)
+
+        if (comentarios.isEmpty()) {
+            binding.rcvComentarios.visibility = View.GONE
+            binding.txvSinComentarios.visibility = View.VISIBLE
+        } else {
+            binding.rcvComentarios.visibility = View.VISIBLE
+            binding.txvSinComentarios.visibility = View.GONE
+        }
     }
 
     companion object {

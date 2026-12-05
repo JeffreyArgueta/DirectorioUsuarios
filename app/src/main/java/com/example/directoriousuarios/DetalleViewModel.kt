@@ -33,15 +33,17 @@ class DetalleViewModel : ViewModel() {
 
         viewModelScope.launch {
             _estado.value = EstadoDetalle.Cargando
+            var publicacion: Publicacion? = null
+            var comentarios: List<Comentario> = emptyList()
             try {
-                val publicacion = ClienteApi.servicio.detalle(id)
-                _estado.value = EstadoDetalle.Exito(publicacion, emptyList())
+                publicacion = ClienteApi.servicio.detalle(id)
+                comentarios = ClienteApi.servicio.comentarios(id).comments ?: emptyList()
             } catch (error: CancellationException) {
                 throw error
             } catch (error: Exception) {
-                _estado.value = EstadoDetalle.Exito(null, emptyList())
                 _mensajeError.value = mensajeDeError(error)
             }
+            _estado.value = EstadoDetalle.Exito(publicacion, comentarios)
         }
     }
 

@@ -35,4 +35,8 @@
     <string name="etiqueta_reacciones">Reacciones</string>
     <string name="etiqueta_userid">Usuario</string>
     <string name="reacciones">Me gusta: %1$d · No me gusta: %2$d</string>
+    <string name="encabezado_comentarios">Comentarios (%1$d)</string>
+    <string name="sin_comentarios">Esta publicación no tiene comentarios</string>
+    <string name="autor_anonimo">Anónimo</string>
+    <string name="likes_comentario">Me gusta: %1$d</string>
 </resources>

@@ -42,12 +42,12 @@ Leyenda: `[ ]` pendiente. Puntos entre paréntesis = requerimiento de `SPEC.md`.
 - [ ] T5.6 Probar: vacíos, un solo campo vacío, éxito (Toast con id), sin internet.
 
 ## Fase 6 – Comentarios en el detalle (RF7)
-- [ ] T6.1 Crear `item_comentario.xml` (`txvAutor`, `txvComentario`, `txvLikesComentario`).
-- [ ] T6.2 Crear `adaptadores/AdaptadorComentario.kt` con `actualizarComentarios(List<Comentario>)`.
-- [ ] T6.3 `activity_detalle.xml`: `txvEncabezadoComentarios`, `rcvComentarios` (`wrap_content`, `nestedScrollingEnabled=false`), `txvSinComentarios`.
-- [ ] T6.4 Strings: `encabezado_comentarios`, `sin_comentarios`, `autor_anonimo`, `likes_comentario`.
-- [ ] T6.5 `DetalleViewModel`: tras `detalle(id)` pedir `comentarios(id)` en el mismo trabajo; si el detalle falla no se piden; si fallan los comentarios se conserva la publicación; un único `mensajeError`.
-- [ ] T6.6 `DetalleActivity`: configurar `LinearLayoutManager` y adaptador; mostrar total, lista o mensaje de vacío; autor = `fullName` → `username` → «Anónimo».
+- [x] T6.1 Crear `item_comentario.xml` (`txvAutor`, `txvComentario`, `txvLikesComentario`).
+- [x] T6.2 Crear `adaptadores/AdaptadorComentario.kt` con `actualizarComentarios(List<Comentario>)`.
+- [x] T6.3 `activity_detalle.xml`: `txvEncabezadoComentarios`, `rcvComentarios` (`wrap_content`, `nestedScrollingEnabled=false`), `txvSinComentarios`.
+- [x] T6.4 Strings: `encabezado_comentarios`, `sin_comentarios`, `autor_anonimo`, `likes_comentario`.
+- [x] T6.5 `DetalleViewModel`: tras `detalle(id)` pedir `comentarios(id)` en el mismo trabajo; si el detalle falla no se piden; si fallan los comentarios se conserva la publicación; un único `mensajeError`.
+- [x] T6.6 `DetalleActivity`: configurar `LinearLayoutManager` y adaptador; mostrar total, lista o mensaje de vacío; autor = `fullName` → `username` → «Anónimo».
 - [ ] T6.7 Probar: publicación con comentarios, sin comentarios, modo avión.
 
 ## Fase 7 – Limpieza y verificación final
