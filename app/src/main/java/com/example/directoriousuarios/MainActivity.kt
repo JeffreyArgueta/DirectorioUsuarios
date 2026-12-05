@@ -3,6 +3,8 @@ package com.example.directoriousuarios
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.view.inputmethod.EditorInfo
+import android.view.inputmethod.InputMethodManager
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
@@ -35,7 +37,25 @@ class MainActivity : AppCompatActivity() {
 
         binding.rcvUsuarios.layoutManager = LinearLayoutManager(this)
         binding.rcvUsuarios.adapter = adaptador
+        binding.btnBuscar.setOnClickListener {
+            buscarUsuarios()
+        }
+        binding.edtBusqueda.setOnEditorActionListener { _, accion, _ ->
+            if (accion == EditorInfo.IME_ACTION_SEARCH) {
+                buscarUsuarios()
+                true
+            } else {
+                false
+            }
+        }
         observarEstado()
+    }
+
+    private fun buscarUsuarios() {
+        val texto = binding.edtBusqueda.text?.toString() ?: ""
+        val manager = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
+        manager.hideSoftInputFromWindow(binding.edtBusqueda.windowToken, 0)
+        viewModel.buscar(texto.trim())
     }
 
     private fun ajustarInsets() {
@@ -82,10 +102,12 @@ class MainActivity : AppCompatActivity() {
         when (estado) {
             is EstadoUsuarios.Cargando -> {
                 binding.progreso.visibility = View.VISIBLE
+                binding.btnBuscar.isEnabled = false
                 binding.txvVacio.visibility = View.GONE
             }
             is EstadoUsuarios.Exito -> {
                 binding.progreso.visibility = View.GONE
+                binding.btnBuscar.isEnabled = true
                 adaptador.actualizarUsuarios(estado.usuarios)
                 if (estado.usuarios.isEmpty()) {
                     binding.txvVacio.visibility = View.VISIBLE

@@ -30,11 +30,11 @@ Leyenda: `[ ]` pendiente. Puntos entre paréntesis = requerimiento de `SPEC.md`.
 - [ ] T3.7 Probar: el detalle coincide con la fila; error de red muestra Toast.
 
 ## Fase 4 – Búsqueda (RF4, 1.5 pts)
-- [ ] T4.1 Strings `buscar`, `hint_buscar`, `sin_resultados`.
-- [ ] T4.2 Agregar a `activity_main.xml`: `tilBusqueda`/`edtBusqueda` (`imeOptions=actionSearch`) y `btnBuscar`; anclar la lista debajo.
-- [ ] T4.3 `UsuariosViewModel.buscar(texto)` (`trim()`; vacío → `cargarUsuarios()`).
-- [ ] T4.4 `MainActivity`: listener del botón y `setOnEditorActionListener` para `IME_ACTION_SEARCH`; cerrar teclado opcionalmente.
-- [ ] T4.5 Deshabilitar `btnBuscar` durante `Cargando`.
+- [x] T4.1 Strings `buscar`, `hint_buscar`, `sin_resultados`.
+- [x] T4.2 Agregar a `activity_main.xml`: `tilBusqueda`/`edtBusqueda` (`imeOptions=actionSearch`) y `btnBuscar`; anclar la lista debajo.
+- [x] T4.3 `UsuariosViewModel.buscar(texto)` (`trim()`; vacío → `cargarUsuarios()`).
+- [x] T4.4 `MainActivity`: listener del botón y `setOnEditorActionListener` para `IME_ACTION_SEARCH`; cerrar teclado opcionalmente.
+- [x] T4.5 Deshabilitar `btnBuscar` durante `Cargando`.
 - [ ] T4.6 Probar: «John», sin resultados, vacío.
 
 ## Fase 5 – Crear (RF5, 1 pt)

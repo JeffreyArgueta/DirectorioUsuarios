@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.directoriousuarios.data.Usuario
 import com.example.directoriousuarios.services.ClienteApi
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -21,6 +22,7 @@ class UsuariosViewModel : ViewModel() {
 
     private val _mensajeError = MutableStateFlow<Int?>(null)
     val mensajeError: StateFlow<Int?> = _mensajeError.asStateFlow()
+    private var trabajo: Job? = null
     private var ultimosUsuarios: List<Usuario> = emptyList()
 
     init {
@@ -28,11 +30,24 @@ class UsuariosViewModel : ViewModel() {
     }
 
     fun cargarUsuarios() {
-        viewModelScope.launch {
+        ejecutar { ClienteApi.servicio.listar().users }
+    }
+
+    fun buscar(texto: String) {
+        val consulta = texto.trim()
+        if (consulta.isEmpty()) {
+            cargarUsuarios()
+            return
+        }
+        ejecutar { ClienteApi.servicio.buscar(consulta).users }
+    }
+
+    private fun ejecutar(consulta: suspend () -> List<Usuario>?) {
+        trabajo?.cancel()
+        trabajo = viewModelScope.launch {
             _estado.value = EstadoUsuarios.Cargando
             try {
-                val respuesta = ClienteApi.servicio.listar()
-                ultimosUsuarios = respuesta.users ?: emptyList()
+                ultimosUsuarios = consulta() ?: emptyList()
                 _estado.value = EstadoUsuarios.Exito(ultimosUsuarios)
             } catch (error: CancellationException) {
                 throw error
