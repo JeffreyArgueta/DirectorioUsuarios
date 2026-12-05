@@ -16,6 +16,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.example.directoriousuarios.adaptadores.AdaptadorUsuario
 import com.example.directoriousuarios.databinding.ActivityMainBinding
 import com.example.directoriousuarios.databinding.DialogCrearUsuarioBinding
@@ -41,6 +42,21 @@ class MainActivity : AppCompatActivity() {
 
         binding.rcvUsuarios.layoutManager = LinearLayoutManager(this)
         binding.rcvUsuarios.adapter = adaptador
+        binding.swipeRefresh.setOnRefreshListener {
+            viewModel.recargar()
+        }
+        binding.rcvUsuarios.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+                if (dy <= 0) {
+                    return
+                }
+                val manager = recyclerView.layoutManager as LinearLayoutManager
+                val ultimaVisible = manager.findLastVisibleItemPosition()
+                if (ultimaVisible >= adaptador.itemCount - UMBRAL_CARGAR_MAS) {
+                    viewModel.cargarMas()
+                }
+            }
+        })
         binding.btnBuscar.setOnClickListener {
             buscarUsuarios()
         }
@@ -90,7 +106,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun actualizarCarga() {
-        val ocupado = cargando || guardando
+        val cargaCentral = cargando && !binding.swipeRefresh.isRefreshing
+        val ocupado = cargaCentral || guardando
         binding.progreso.visibility = if (ocupado) View.VISIBLE else View.GONE
         binding.btnBuscar.isEnabled = !cargando
         binding.fabAgregar.isEnabled = !guardando
@@ -155,8 +172,13 @@ class MainActivity : AppCompatActivity() {
                 actualizarCarga()
                 binding.txvVacio.visibility = View.GONE
             }
+            is EstadoUsuarios.CargandoMas -> {
+                binding.progresoMas.visibility = View.VISIBLE
+            }
             is EstadoUsuarios.Exito -> {
                 cargando = false
+                binding.progresoMas.visibility = View.GONE
+                binding.swipeRefresh.isRefreshing = false
                 actualizarCarga()
                 adaptador.actualizarUsuarios(estado.usuarios)
                 if (estado.usuarios.isEmpty()) {
@@ -188,5 +210,9 @@ class MainActivity : AppCompatActivity() {
             }
         }
         actualizarCarga()
+    }
+
+    companion object {
+        private const val UMBRAL_CARGAR_MAS = 5
     }
 }

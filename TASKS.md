@@ -59,6 +59,14 @@ Leyenda: `[ ]` pendiente. Puntos entre paréntesis = requerimiento de `SPEC.md`.
 - [x] T7.3 Probar que la orientación queda bloqueada en vertical y el modo oscuro.
 - [x] T7.4 Confirmar que no se crearon ni modificaron pruebas automatizadas.
 
+## Fase 8 – Mejoras: recargar y paginación (RF8, RF9)
+- [x] T8.1 Agregar `androidx.swiperefreshlayout:swiperefreshlayout` `1.2.0` al catálogo y a `app/build.gradle.kts`.
+- [x] T8.2 `ServicioUsuarios`: `limit` y `skip` en `listar` y `buscar`.
+- [x] T8.3 `UsuariosViewModel`: `acumulados`, `consultaActual`, `total`, `recargar()`, `cargarMas()`, `EstadoUsuarios.CargandoMas`, bloqueo tras fallo.
+- [x] T8.4 `activity_main.xml`: `SwipeRefreshLayout` (`swipeRefresh`) alrededor de `rcvUsuarios` y `progresoMas`.
+- [x] T8.5 `MainActivity`: listener de recarga, `OnScrollListener` (umbral 5), manejo de `CargandoMas` y de `isRefreshing`.
+- [ ] T8.6 Probar: recarga con éxito y en modo avión; paginación hasta el total; búsqueda y su reinicio; fallo de red al paginar (un solo Toast).
+
 ## Mapa de puntos
 | Requerimiento | Pts | Tareas |
 | --- | --- | --- |
@@ -69,3 +77,4 @@ Leyenda: `[ ]` pendiente. Puntos entre paréntesis = requerimiento de `SPEC.md`.
 | Crear | 1 | T5.* |
 | Carga y errores | 1 | T2.1, T2.5–T2.7 y errores en T3–T5 |
 | Extra Glide | – | T6.* |
+| Mejoras (recarga y paginación) | – | T8.* |

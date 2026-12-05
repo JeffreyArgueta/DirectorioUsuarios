@@ -3,6 +3,7 @@ package com.example.directoriousuarios
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.directoriousuarios.data.NuevoUsuario
+import com.example.directoriousuarios.data.RespuestaUsuarios
 import com.example.directoriousuarios.data.Usuario
 import com.example.directoriousuarios.services.ClienteApi
 import kotlinx.coroutines.CancellationException
@@ -14,6 +15,7 @@ import kotlinx.coroutines.launch
 
 sealed interface EstadoUsuarios {
     data object Cargando : EstadoUsuarios
+    data class CargandoMas(val usuarios: List<Usuario>) : EstadoUsuarios
     data class Exito(val usuarios: List<Usuario>) : EstadoUsuarios
 }
 
@@ -33,36 +35,75 @@ class UsuariosViewModel : ViewModel() {
     private val _estadoCreacion = MutableStateFlow<EstadoCreacion>(EstadoCreacion.Inactivo)
     val estadoCreacion: StateFlow<EstadoCreacion> = _estadoCreacion.asStateFlow()
     private var trabajo: Job? = null
-    private var ultimosUsuarios: List<Usuario> = emptyList()
+    private val acumulados = mutableListOf<Usuario>()
+    private var consultaActual = ""
+    private var total = 0
+    private var masBloqueado = false
 
     init {
         cargarUsuarios()
     }
 
     fun cargarUsuarios() {
-        ejecutar { ClienteApi.servicio.listar().users }
+        cargarPrimeraPagina("")
     }
 
     fun buscar(texto: String) {
-        val consulta = texto.trim()
-        if (consulta.isEmpty()) {
-            cargarUsuarios()
-            return
-        }
-        ejecutar { ClienteApi.servicio.buscar(consulta).users }
+        cargarPrimeraPagina(texto.trim())
     }
 
-    private fun ejecutar(consulta: suspend () -> List<Usuario>?) {
+    fun recargar() {
+        cargarPrimeraPagina(consultaActual)
+    }
+
+    private suspend fun pedirPagina(consulta: String, saltar: Int): RespuestaUsuarios {
+        if (consulta.isEmpty()) {
+            return ClienteApi.servicio.listar(TAMANO_PAGINA, saltar)
+        }
+        return ClienteApi.servicio.buscar(consulta, TAMANO_PAGINA, saltar)
+    }
+
+    private fun cargarPrimeraPagina(consulta: String) {
         trabajo?.cancel()
         trabajo = viewModelScope.launch {
             _estado.value = EstadoUsuarios.Cargando
             try {
-                ultimosUsuarios = consulta() ?: emptyList()
-                _estado.value = EstadoUsuarios.Exito(ultimosUsuarios)
+                val respuesta = pedirPagina(consulta, 0)
+                val usuarios = respuesta.users ?: emptyList()
+                acumulados.clear()
+                acumulados.addAll(usuarios)
+                consultaActual = consulta
+                total = respuesta.total ?: usuarios.size
+                masBloqueado = false
+                _estado.value = EstadoUsuarios.Exito(acumulados.toList())
             } catch (error: CancellationException) {
                 throw error
             } catch (error: Exception) {
-                _estado.value = EstadoUsuarios.Exito(ultimosUsuarios)
+                _estado.value = EstadoUsuarios.Exito(acumulados.toList())
+                _mensajeError.value = mensajeDeError(error)
+            }
+        }
+    }
+
+    fun cargarMas() {
+        if (trabajo?.isActive == true || masBloqueado || acumulados.size >= total) {
+            return
+        }
+        trabajo = viewModelScope.launch {
+            _estado.value = EstadoUsuarios.CargandoMas(acumulados.toList())
+            try {
+                val respuesta = pedirPagina(consultaActual, acumulados.size)
+                val usuarios = respuesta.users ?: emptyList()
+                if (usuarios.isEmpty()) {
+                    total = acumulados.size
+                }
+                acumulados.addAll(usuarios)
+                _estado.value = EstadoUsuarios.Exito(acumulados.toList())
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                masBloqueado = true
+                _estado.value = EstadoUsuarios.Exito(acumulados.toList())
                 _mensajeError.value = mensajeDeError(error)
             }
         }
@@ -91,5 +132,9 @@ class UsuariosViewModel : ViewModel() {
 
     fun consumirError() {
         _mensajeError.value = null
+    }
+
+    companion object {
+        private const val TAMANO_PAGINA = 30
     }
 }

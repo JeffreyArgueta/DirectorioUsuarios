@@ -11,13 +11,20 @@ import retrofit2.http.Query
 
 interface ServicioUsuarios {
     @GET("users")
-    suspend fun listar(): RespuestaUsuarios
+    suspend fun listar(
+        @Query("limit") limite: Int,
+        @Query("skip") saltar: Int
+    ): RespuestaUsuarios
 
     @GET("users/{id}")
     suspend fun detalle(@Path("id") id: Int): Usuario
 
     @GET("users/search")
-    suspend fun buscar(@Query("q") texto: String): RespuestaUsuarios
+    suspend fun buscar(
+        @Query("q") texto: String,
+        @Query("limit") limite: Int,
+        @Query("skip") saltar: Int
+    ): RespuestaUsuarios
 
     @POST("users/add")
     suspend fun crear(@Body usuario: NuevoUsuario): Usuario

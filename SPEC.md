@@ -67,6 +67,19 @@ Campos usados: `id`, `firstName`, `lastName`, `email`, `image`; en detalle se mu
 ### RF7 – Extra: foto con Glide
 - Cada fila del listado muestra la imagen (`image`) con Glide, con placeholder y imagen de error. Circular.
 
+### RF8 – Mejora: recargar deslizando
+- En `MainActivity`, deslizar hacia abajo la lista recarga desde la primera página la consulta vigente (listado completo o la última búsqueda).
+- Durante la recarga se muestra el indicador del gesto, no el progreso central.
+- Si falla, se conserva la lista mostrada, se informa con un Toast y el indicador desaparece.
+
+### RF9 – Mejora: paginación
+- El listado y la búsqueda piden los datos por páginas de 30 con `limit` y `skip` (`GET users?limit=30&skip=0`, `GET users/search?q=..&limit=30&skip=0`).
+- Al acercarse al final de la lista (a 5 filas), se pide la siguiente página y se agrega a la lista; no se reemplaza ni se pierde la posición.
+- Se muestra un indicador pequeño al pie mientras llega la página.
+- No se piden más páginas cuando ya se cargó el `total` o la página llega vacía.
+- Si falla una página, se informa con un Toast y no se reintenta automáticamente al seguir desplazando (evita Toasts repetidos); deslizar para recargar reinicia.
+- Una nueva búsqueda o recarga reinicia la paginación.
+
 ## 5. Requisitos no funcionales
 - Material 3 con aspecto por defecto del tema; sin colores ni estilos de marca.
 - Textos visibles en `strings.xml`.
@@ -74,10 +87,10 @@ Campos usados: `id`, `firstName`, `lastName`, `email`, `image`; en detalle se mu
 - Insets (barras del sistema y teclado) manejados como en la guía.
 - Las llamadas de red no bloquean el hilo principal.
 - No se escriben pruebas automatizadas (regla de la guía); la verificación es manual.
-- No se agregan dependencias distintas a las solicitadas (Retrofit, Gson converter, Glide) y las mínimas de Lifecycle/corrutinas para el ViewModel.
+- No se agregan dependencias distintas a las solicitadas (Retrofit, Gson converter, Glide), las mínimas de Lifecycle/corrutinas para el ViewModel, `recyclerview` declarado explícitamente y `swiperefreshlayout` (RF8).
 
 ## 6. Fuera de alcance
-Paginación, persistencia local, edición/eliminación, autenticación, soporte de orientación horizontal (la app se bloquea en vertical).
+Persistencia local, edición/eliminación, autenticación, soporte de orientación horizontal (la app se bloquea en vertical).
 
 ## 7. Casos de comprobación manual
 1. Abrir con internet: aparece progreso y luego la lista con foto, nombre, apellido y correo.
@@ -86,3 +99,7 @@ Paginación, persistencia local, edición/eliminación, autenticación, soporte 
 4. Crear con campos vacíos: errores en los campos. Con datos: Toast con el id.
 5. Modo avión: abrir, buscar, abrir detalle y crear muestran Toast de error sin cerrar la app.
 6. La orientación está bloqueada en vertical: al girar el dispositivo la pantalla no rota.
+7. Deslizar hacia abajo recarga la lista; en modo avión muestra Toast y el indicador desaparece.
+8. Desplazar hasta el final carga más usuarios (la lista pasa de 30 a más filas) sin saltar de posición; al llegar al total no pide más.
+9. Buscar «John» y desplazar: solo pagina si hay más de 30 resultados; una nueva búsqueda reinicia la lista.
+10. En modo avión, desplazar al final muestra un solo Toast (no uno por cada movimiento).

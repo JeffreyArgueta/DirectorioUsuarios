@@ -43,6 +43,14 @@ Proyecto Android Studio ya creado: `namespace com.example.directoriousuarios`, `
 ### Fase 7 – Verificación final
 Ejecutar la lista de comprobación manual de `SPEC.md` §7 y la de la guía (Activity registrada, IDs vs binding, teclado, validación, estados vacíos/errores). Rotación de pantalla. Modo oscuro.
 
+### Fase 8 – Mejoras: recargar y paginación (RF8, RF9)
+1. Agregar `androidx.swiperefreshlayout` al catálogo y a `app/build.gradle.kts`.
+2. `ServicioUsuarios`: parámetros `limit` y `skip` en `listar` y `buscar`.
+3. `UsuariosViewModel`: lista acumulada, consulta vigente, `total`, `recargar()`, `cargarMas()`, estado `CargandoMas`, bloqueo tras fallo de página.
+4. `activity_main.xml`: `SwipeRefreshLayout` alrededor del `RecyclerView` y `progresoMas` al pie.
+5. `MainActivity`: listener de recarga, `OnScrollListener` con umbral de 5 filas, manejo de `CargandoMas` y del indicador de recarga.
+6. Verificar: recarga, paginación, búsqueda paginada, fallos de red.
+
 ## Riesgos y mitigaciones
 | Riesgo | Mitigación |
 | --- | --- |
@@ -52,6 +60,9 @@ Ejecutar la lista de comprobación manual de `SPEC.md` §7 y la de la guía (Act
 | Texto de búsqueda con espacios/caracteres especiales | `trim()` y `@Query` codifica la URL. |
 | Cleartext/HTTPS | La API usa HTTPS; no se requiere `usesCleartextTraffic`. |
 | Doble envío al crear | Deshabilitar «Guardar» durante `Guardando`. |
+| Paginación: Toasts repetidos al fallar mientras se desplaza | Bloquear nuevas páginas tras un fallo hasta recargar. |
+| Paginación: página pedida con una consulta que ya cambió | La consulta vigente solo se actualiza al terminar bien la primera página; `trabajo` cancela la anterior. |
+| Dos indicadores a la vez al recargar | El progreso central se oculta mientras `SwipeRefreshLayout` está refrescando. |
 
 ## Reglas que se respetan
-Sin Compose, sin pruebas automatizadas escritas, sin dependencias adicionales a las pedidas, Material por defecto, cadenas en `strings.xml`, estilo Kotlin explícito.
+Sin Compose, sin pruebas automatizadas escritas, sin dependencias adicionales a las pedidas (salvo `swiperefreshlayout` para RF8), Material por defecto, cadenas en `strings.xml`, estilo Kotlin explícito.

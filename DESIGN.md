@@ -42,9 +42,9 @@ Los nombres de propiedad coinciden con el JSON, por lo que no hace falta `@Seria
 ## 3. Servicio Retrofit (`services/`)
 ```kotlin
 interface ServicioUsuarios {
-    @GET("users") suspend fun listar(): RespuestaUsuarios
+    @GET("users") suspend fun listar(@Query("limit") limite: Int, @Query("skip") saltar: Int): RespuestaUsuarios
     @GET("users/{id}") suspend fun detalle(@Path("id") id: Int): Usuario
-    @GET("users/search") suspend fun buscar(@Query("q") texto: String): RespuestaUsuarios
+    @GET("users/search") suspend fun buscar(@Query("q") texto: String, @Query("limit") limite: Int, @Query("skip") saltar: Int): RespuestaUsuarios
     @POST("users/add") suspend fun crear(@Body usuario: NuevoUsuario): Usuario
 }
 ```
@@ -55,6 +55,7 @@ interface ServicioUsuarios {
 sealed interface EstadoUsuarios {
     data object Cargando : EstadoUsuarios
     data class Exito(val usuarios: List<Usuario>) : EstadoUsuarios
+    data class CargandoMas(val usuarios: List<Usuario>) : EstadoUsuarios
     data class Error(val mensaje: Int) : EstadoUsuarios   // R.string.*
 }
 ```
@@ -69,19 +70,26 @@ sealed interface EstadoUsuarios {
 - Respuesta con `users == null` se trata como lista vacía.
 - Las corrutinas usan `viewModelScope.launch`; Retrofit `suspend` ya sale del hilo principal.
 
+### 4.1 Recarga y paginación
+- `UsuariosViewModel` mantiene `acumulados` (lista mostrada), `consultaActual` (vacía = listado), `total` y `masBloqueado`. Tamaño de página: 30.
+- `cargarUsuarios()`, `buscar(texto)` y `recargar()` llaman a `cargarPrimeraPagina(consulta)`: cancelan el trabajo en curso, piden `skip = 0`, reemplazan `acumulados`, guardan `consultaActual` y `total` solo si la petición tiene éxito y desbloquean `cargarMas()`. Si falla, se emite `Exito` con la lista previa y el error.
+- `cargarMas()` no hace nada si hay un trabajo activo, está bloqueado o `acumulados.size >= total`. Emite `CargandoMas(lista)`, pide `skip = acumulados.size`, agrega la página y emite `Exito`. Una página vacía fija `total` al tamaño actual. Si falla, bloquea nuevas páginas y emite el error una vez.
+- Es la Activity quien decide cuándo pedir más: un `RecyclerView.OnScrollListener` llama a `cargarMas()` cuando `findLastVisibleItemPosition() >= itemCount - 5` y el desplazamiento es hacia abajo.
+
 ## 5. Pantallas
 
 ### 5.1 `activity_main.xml` (ConstraintLayout, `id=main`)
 ```
 [ tilBusqueda(edtBusqueda) ][ btnBuscar ]
 [ progreso (CircularProgressIndicator, gone) ]
-[ rcvUsuarios (0dp x 0dp, entre búsqueda y borde) ]
+[ swipeRefresh (SwipeRefreshLayout, 0dp x 0dp) → rcvUsuarios (match_parent) ]
+[ progresoMas (pequeño, al pie, gone) ]
 [ txvVacio (gone, centrado) ]
                                    [ fabAgregar ]
 ```
 - `edtBusqueda`: `inputType=text`, `imeOptions=actionSearch`.
 - `fabAgregar`: abajo-derecha, icono `@android:drawable/ic_input_add` o vector propio, con `contentDescription`; `rcvUsuarios` con `clipToPadding=false` y padding inferior para no quedar tapado.
-- Estados: Cargando → progreso visible, `btnBuscar` y `fabAgregar` deshabilitados; Exito con lista → `rcvUsuarios` visible; Exito vacío → `txvVacio`; Error → Toast, se conserva la lista anterior.
+- Estados: CargandoMas → `progresoMas` visible; Cargando → progreso central visible (salvo si `swipeRefresh.isRefreshing`, que usa su propio indicador), `btnBuscar` y `fabAgregar` deshabilitados; Exito con lista → `rcvUsuarios` visible; Exito vacío → `txvVacio`; Error → Toast, se conserva la lista anterior.
 
 ### 5.2 `item_usuario.xml`
 `MaterialCardView` (clickable, focusable) con `LinearLayout` horizontal: `imgUsuario` (56dp, circular vía `ShapeableImageView` con `shapeAppearanceOverlay` de Material `Material3.Corner.Full` / recorte circular) + columna vertical con `txvNombre` (`firstName`), `txvApellido` (`lastName`), `txvCorreo` (`email`).
@@ -101,6 +109,9 @@ Intent: `putExtra("usuarioId", id)` desde `MainActivity`; se define constante `E
 
 ### 5.5 Diálogo de creación `dialog_crear_usuario.xml`
 `LinearLayout` vertical con `tilNombre/edtNombre` y `tilApellido/edtApellido` (`textCapWords`). Se infla con `DialogCrearUsuarioBinding`, `AlertDialog.Builder(this).setView(...)` con botones «Guardar» y «Cancelar». El listener de «Guardar» se asigna tras `show()` para que no cierre ante datos inválidos; se cierra al pasar a `Guardando`. Se evita doble envío deshabilitando el botón.
+
+### 5.6 Recarga por gesto
+`MainActivity` asigna `swipeRefresh.setOnRefreshListener { viewModel.recargar() }`. `isRefreshing` se apaga al recibir `Exito`, tanto si la recarga tuvo éxito como si falló (en ese caso se conserva la lista y el Toast informa).
 
 ## 6. Manifiesto
 ```xml
