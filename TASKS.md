@@ -12,12 +12,12 @@ Leyenda: `[ ]` pendiente. Puntos entre paréntesis = requerimiento de `SPEC.md`.
 - [x] T1.7 Sincronizar y compilar (`./gradlew assembleDebug`).
 
 ## Fase 2 – Listado y carga/errores (RF2 3 pts, RF6 1 pt)
-- [ ] T2.1 Añadir strings: título, estado vacío, `error_sin_conexion`, `error_servidor`, `error_respuesta_invalida`, `error_desconocido`.
-- [ ] T2.2 Crear `res/layout/item_usuario.xml` (card; `txvNombre`, `txvApellido`, `txvCorreo`; espacio para `imgUsuario`).
-- [ ] T2.3 Crear `adaptadores/AdaptadorUsuario.kt` con `alSeleccionar`.
-- [ ] T2.4 Reescribir `activity_main.xml`: `rcvUsuarios`, `progreso`, `txvVacio` (ConstraintLayout, lista `0dp`).
-- [ ] T2.5 Crear `EstadoUsuarios` y `UsuariosViewModel` con `cargarUsuarios()` y traducción de excepciones (`IOException`, `HttpException`, `JsonParseException`).
-- [ ] T2.6 `MainActivity`: `enableEdgeToEdge`, `ajustarInsets()`, `LinearLayoutManager`, adaptador, recolectar estado con `repeatOnLifecycle`, `mostrarEstado()` (progreso/lista/vacío/Toast).
+- [x] T2.1 Añadir strings: título, estado vacío, `error_sin_conexion`, `error_servidor`, `error_respuesta_invalida`, `error_desconocido`.
+- [x] T2.2 Crear `res/layout/item_usuario.xml` (card; `txvNombre`, `txvApellido`, `txvCorreo`; espacio para `imgUsuario`).
+- [x] T2.3 Crear `adaptadores/AdaptadorUsuario.kt` con `alSeleccionar`.
+- [x] T2.4 Reescribir `activity_main.xml`: `rcvUsuarios`, `progreso`, `txvVacio` (ConstraintLayout, lista `0dp`).
+- [x] T2.5 Crear `EstadoUsuarios` y `UsuariosViewModel` con `cargarUsuarios()` y traducción de excepciones (`IOException`, `HttpException`, `JsonParseException`).
+- [x] T2.6 `MainActivity`: `enableEdgeToEdge`, `ajustarInsets()`, `LinearLayoutManager`, adaptador, recolectar estado con `repeatOnLifecycle`, `mostrarEstado()` (progreso/lista/vacío/Toast).
 - [ ] T2.7 Probar: lista con internet; modo avión muestra Toast y no cierra.
 
 ## Fase 3 – Detalle (RF3, 2 pts)

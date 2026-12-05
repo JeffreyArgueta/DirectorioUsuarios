@@ -1,4 +1,8 @@
 <resources>
     <string name="app_name">Directorio Usuarios</string>
-    <string name="hello_world">Hello World!</string>
+    <string name="sin_usuarios">No hay usuarios para mostrar</string>
+    <string name="error_sin_conexion">Sin conexión a internet. Revisa tu red e inténtalo de nuevo.</string>
+    <string name="error_servidor">El servidor devolvió un error. Inténtalo más tarde.</string>
+    <string name="error_respuesta_invalida">La respuesta del servidor no es válida.</string>
+    <string name="error_desconocido">Ocurrió un error inesperado.</string>
 </resources>

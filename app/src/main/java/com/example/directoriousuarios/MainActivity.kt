@@ -1,14 +1,26 @@
 package com.example.directoriousuarios
 
 import android.os.Bundle
+import android.view.View
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.directoriousuarios.adaptadores.AdaptadorUsuario
 import com.example.directoriousuarios.databinding.ActivityMainBinding
+import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
+    private val viewModel: UsuariosViewModel by viewModels()
+    private val adaptador = AdaptadorUsuario { usuario ->
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -16,6 +28,10 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
         ajustarInsets()
+
+        binding.rcvUsuarios.layoutManager = LinearLayoutManager(this)
+        binding.rcvUsuarios.adapter = adaptador
+        observarEstado()
     }
 
     private fun ajustarInsets() {
@@ -35,6 +51,44 @@ class MainActivity : AppCompatActivity() {
                 abajo + espacios.bottom
             )
             insets
+        }
+    }
+
+    private fun observarEstado() {
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch {
+                    viewModel.estado.collect { estado ->
+                        mostrarEstado(estado)
+                    }
+                }
+                launch {
+                    viewModel.mensajeError.collect { mensaje ->
+                        if (mensaje != null) {
+                            Toast.makeText(this@MainActivity, getString(mensaje), Toast.LENGTH_LONG).show()
+                            viewModel.consumirError()
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private fun mostrarEstado(estado: EstadoUsuarios) {
+        when (estado) {
+            is EstadoUsuarios.Cargando -> {
+                binding.progreso.visibility = View.VISIBLE
+                binding.txvVacio.visibility = View.GONE
+            }
+            is EstadoUsuarios.Exito -> {
+                binding.progreso.visibility = View.GONE
+                adaptador.actualizarUsuarios(estado.usuarios)
+                if (estado.usuarios.isEmpty()) {
+                    binding.txvVacio.visibility = View.VISIBLE
+                } else {
+                    binding.txvVacio.visibility = View.GONE
+                }
+            }
         }
     }
 }

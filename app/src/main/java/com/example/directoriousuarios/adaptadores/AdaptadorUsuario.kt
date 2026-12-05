@@ -1,0 +1,42 @@
+package com.example.directoriousuarios.adaptadores
+
+import android.view.LayoutInflater
+import android.view.ViewGroup
+import androidx.recyclerview.widget.RecyclerView
+import com.example.directoriousuarios.data.Usuario
+import com.example.directoriousuarios.databinding.ItemUsuarioBinding
+
+class AdaptadorUsuario(
+    private val alSeleccionar: (Usuario) -> Unit
+) : RecyclerView.Adapter<AdaptadorUsuario.ViewHolder>() {
+    private val usuarios = mutableListOf<Usuario>()
+
+    class ViewHolder(val binding: ItemUsuarioBinding) :
+        RecyclerView.ViewHolder(binding.root)
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
+        val inflater = LayoutInflater.from(parent.context)
+        val binding = ItemUsuarioBinding.inflate(inflater, parent, false)
+        return ViewHolder(binding)
+    }
+
+    override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+        val usuario = usuarios[position]
+        holder.binding.txvNombre.text = usuario.firstName ?: ""
+        holder.binding.txvApellido.text = usuario.lastName ?: ""
+        holder.binding.txvCorreo.text = usuario.email ?: ""
+        holder.binding.root.setOnClickListener {
+            alSeleccionar(usuario)
+        }
+    }
+
+    override fun getItemCount(): Int {
+        return usuarios.size
+    }
+
+    fun actualizarUsuarios(nuevosUsuarios: List<Usuario>) {
+        usuarios.clear()
+        usuarios.addAll(nuevosUsuarios)
+        notifyDataSetChanged()
+    }
+}
