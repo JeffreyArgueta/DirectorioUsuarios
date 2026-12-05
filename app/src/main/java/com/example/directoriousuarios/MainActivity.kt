@@ -1,7 +1,6 @@
 package com.example.directoriousuarios
 
 import android.content.Intent
-import android.content.res.ColorStateList
 import android.os.Bundle
 import android.view.View
 import android.view.inputmethod.EditorInfo
@@ -11,7 +10,6 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.Lifecycle
@@ -84,8 +82,6 @@ class MainActivity : AppCompatActivity() {
             .setPositiveButton(R.string.guardar, null)
             .setNegativeButton(R.string.cancelar, null)
             .create()
-        dialogBinding.bandaGafete.backgroundTintList =
-            ColorStateList.valueOf(ContextCompat.getColor(this, R.color.gafete_cobalto))
         dialogo.show()
 
         dialogo.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {

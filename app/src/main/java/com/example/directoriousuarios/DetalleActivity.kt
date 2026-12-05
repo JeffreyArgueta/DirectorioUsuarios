@@ -1,13 +1,11 @@
 package com.example.directoriousuarios
 
-import android.content.res.ColorStateList
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.graphics.ColorUtils
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.Lifecycle
@@ -108,11 +106,6 @@ class DetalleActivity : AppCompatActivity() {
             binding.txvNombreCompleto.text = getString(R.string.no_disponible)
             return
         }
-
-        val color = colorGafete(this, usuario.id)
-        binding.bandaGafete.setBackgroundColor(color)
-        binding.imgDetalle.backgroundTintList =
-            ColorStateList.valueOf(ColorUtils.setAlphaComponent(color, 64))
 
         val radio = (14 * resources.displayMetrics.density).toInt()
         Glide.with(this)

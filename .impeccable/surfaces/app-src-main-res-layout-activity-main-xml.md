@@ -13,7 +13,7 @@ Audience, job, action, constraints: estudiante que entrega el proyecto y evaluad
 
 ## Direction contract
 
-THESIS: cada persona es un gafete de congreso. La identidad vive en un solo gesto: una banda de color sólido con ranura troquelada para el cordón, cuyo tono sale del id del usuario. Rechaza la lista Material genérica de avatar redondo, tarjeta elevada y texto gris.
+THESIS (revisada por el usuario): la banda de gafete y el encabezado grande se descartaron. La identidad queda en color, tipografía condensada y formas: tinta azul marino, papel frío, nombres en condensada pesada y foto de esquinas redondeadas. Rechaza la lista Material genérica de tarjeta elevada y texto gris.
 
 OWN-WORLD: tinta azul marino (#101A33 / #0A1128 en oscuro) sobre papel frío (#F3F5F9) con tarjetas blancas de borde fino; seis tonos de banda saturados (cobalto, mandarina, verde azulado, magenta, oro, violeta); primario cobalto. Tipo: Barlow Condensed ExtraBold en mayúsculas para nombres y títulos, Barlow para cuerpo y etiquetas. Fotos en placa de esquinas redondeadas con el tono del gafete a baja opacidad.
 

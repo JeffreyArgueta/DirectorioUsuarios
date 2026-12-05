@@ -51,13 +51,12 @@ Ejecutar la lista de comprobación manual de `SPEC.md` §7 y la de la guía (Act
 5. `MainActivity`: listener de recarga, `OnScrollListener` con umbral de 5 filas, manejo de `CargandoMas` y del indicador de recarga.
 6. Verificar: recarga, paginación, búsqueda paginada, fallos de red.
 
-### Fase 9 – Identidad visual «Gafete» (RF10)
-1. Contexto de producto en `PRODUCT.md` y dirección visual aprobada («Gafete») registrada en el brief de superficie.
+### Fase 9 – Identidad visual (RF10)
+1. Contexto de producto en `PRODUCT.md` y dirección visual registrada en el brief de superficie.
 2. Fuentes Barlow y Barlow Condensed en `res/font` (sin dependencias).
-3. Colores claro/oscuro y seis tonos de gafete; tema Material 3 con roles de color, apariencias de texto y estilo de tarjeta; se elimina `values-night/themes.xml` (los colores cambian por `values-night/colors.xml`).
-4. Fila y detalle con banda y ranura, foto en placa redondeada y campos etiquetados; diálogo de crear con la misma identidad.
-5. Banda y placa coloreadas desde `colorGafete(id)` en el adaptador y en el detalle.
-6. Verificar en el dispositivo: claro/oscuro, fuente grande y todas las pantallas.
+3. Colores claro/oscuro; tema Material 3 con roles de color, apariencias de texto y estilo de tarjeta; se elimina `values-night/themes.xml` (los colores cambian por `values-night/colors.xml`).
+4. Fila y detalle con foto de esquinas redondeadas y campos etiquetados; diálogo de crear con el mismo tema.
+5. Verificar en el dispositivo: claro/oscuro, fuente grande y todas las pantallas.
 
 ## Riesgos y mitigaciones
 | Riesgo | Mitigación |

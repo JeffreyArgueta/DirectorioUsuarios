@@ -67,14 +67,14 @@ Leyenda: `[ ]` pendiente. Puntos entre paréntesis = requerimiento de `SPEC.md`.
 - [x] T8.5 `MainActivity`: listener de recarga, `OnScrollListener` (umbral 5), manejo de `CargandoMas` y de `isRefreshing`.
 - [ ] T8.6 Probar: recarga con éxito y en modo avión; paginación hasta el total; búsqueda y su reinicio; fallo de red al paginar (un solo Toast).
 
-## Fase 9 – Identidad visual «Gafete» (RF10)
-- [x] T9.1 Crear `PRODUCT.md` y registrar la dirección «Gafete» en el brief de superficie (`.impeccable/surfaces/`).
+## Fase 9 – Identidad visual (RF10)
+- [x] T9.1 Crear `PRODUCT.md` y registrar la dirección visual en el brief de superficie (`.impeccable/surfaces/`).
 - [x] T9.2 Agregar fuentes `barlow_*` y `barlow_condensed_*` en `res/font` y la familia `barlow.xml`.
-- [x] T9.3 Colores `gf_*` (claro y oscuro) y seis `gafete_*`; tema Material 3 en `themes.xml`; borrar `values-night/themes.xml`.
-- [x] T9.4 `type.xml`: apariencias de texto y estilo de tarjeta (borde fino, sin elevación).
-- [x] T9.5 Drawables `bg_ranura` y `bg_foto`; icono del «+» en `colorOnPrimary`.
-- [x] T9.6 `item_usuario.xml` y `activity_detalle.xml` con banda, ranura, foto en placa y campos etiquetados; diálogo `dialog_crear_usuario.xml` con banda cobalto, título y campos, abierto con `MaterialAlertDialogBuilder`.
-- [x] T9.7 `colorGafete(id)` en `Formato.kt`; adaptador y detalle pintan banda y placa; foto con `CenterCrop` + `RoundedCorners` (Glide, sin dependencias nuevas).
+- [x] T9.3 Colores `gf_*` (claro y oscuro); tema Material 3 en `themes.xml`; borrar `values-night/themes.xml`.
+- [x] T9.4 `type.xml`: apariencias de texto, estilo de tarjeta y tema del diálogo.
+- [x] T9.5 Drawable `bg_foto`; icono del «+» en `colorOnPrimary`.
+- [x] T9.6 `item_usuario.xml`, `activity_detalle.xml` y `dialog_crear_usuario.xml` con foto en placa y campos etiquetados; diálogo abierto con `MaterialAlertDialogBuilder`.
+- [x] T9.7 Foto con `CenterCrop` + `RoundedCorners` (Glide, sin dependencias nuevas).
 - [x] T9.8 Documentar la identidad visual en `DESIGN.md`.
 - [ ] T9.9 Probar: lista, detalle, diálogo, estados (cargando, vacío, error), modo oscuro y fuente grande.
 
@@ -89,4 +89,4 @@ Leyenda: `[ ]` pendiente. Puntos entre paréntesis = requerimiento de `SPEC.md`.
 | Carga y errores | 1 | T2.1, T2.5–T2.7 y errores en T3–T5 |
 | Extra Glide | – | T6.* |
 | Mejoras (recarga y paginación) | – | T8.* |
-| Identidad visual «Gafete» | – | T9.* |
+| Identidad visual | – | T9.* |

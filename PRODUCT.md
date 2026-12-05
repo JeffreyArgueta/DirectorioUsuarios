@@ -23,7 +23,7 @@ Proyecto Android de un solo módulo, Kotlin, vistas XML con View Binding, Retrof
 - Los textos y el comportamiento actuales se mantienen; cambios de microcopy solo con aprobación.
 
 ## Brand Commitments
-Nombre actual: «Directorio Usuarios». No hay logotipo. Dirección visual elegida por el usuario: «Gafete» (cada persona como gafete de congreso con banda de color e identidad tipográfica condensada); el sistema detallado vive en la sección «Identidad visual» de `DESIGN.md`.
+Nombre actual: «Directorio Usuarios». No hay logotipo. La identidad visual (color, tipografía condensada, formas) vive en la sección «Identidad visual» de `DESIGN.md`; el usuario descartó la banda tipo gafete y el encabezado grande.
 
 ## Evidence on Hand
 Contenido real únicamente de la API pública DummyJSON (nombres, correos, teléfonos, fotos de avatar). No hay testimonios, métricas ni activos de marca propios; no inventarlos.

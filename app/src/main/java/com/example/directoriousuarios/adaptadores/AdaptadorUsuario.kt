@@ -1,16 +1,13 @@
 package com.example.directoriousuarios.adaptadores
 
-import android.content.res.ColorStateList
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import androidx.core.graphics.ColorUtils
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.resource.bitmap.CenterCrop
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners
 import com.example.directoriousuarios.R
 import com.example.directoriousuarios.data.Usuario
-import com.example.directoriousuarios.colorGafete
 import com.example.directoriousuarios.databinding.ItemUsuarioBinding
 
 class AdaptadorUsuario(
@@ -34,11 +31,6 @@ class AdaptadorUsuario(
         holder.binding.txvCorreo.text = usuario.email ?: ""
 
         val contexto = holder.binding.root.context
-        val color = colorGafete(contexto, usuario.id)
-        holder.binding.bandaGafete.setBackgroundColor(color)
-        holder.binding.imgUsuario.backgroundTintList =
-            ColorStateList.valueOf(ColorUtils.setAlphaComponent(color, 64))
-
         val radio = (10 * contexto.resources.displayMetrics.density).toInt()
         Glide.with(holder.binding.root)
             .load(usuario.image)

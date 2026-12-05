@@ -80,13 +80,13 @@ Campos usados: `id`, `firstName`, `lastName`, `email`, `image`; en detalle se mu
 - Si falla una página, se informa con un Toast y no se reintenta automáticamente al seguir desplazando (evita Toasts repetidos); deslizar para recargar reinicia.
 - Una nueva búsqueda o recarga reinicia la paginación.
 
-### RF10 – Mejora: identidad visual «Gafete»
-- Cada usuario se presenta como un gafete de congreso: banda de color sólido con ranura troquelada en la parte superior de la fila y del detalle. El tono (6 posibles) se calcula con el `id` del usuario, así que un mismo usuario conserva su color en lista y detalle.
-- Nombre en grotesca condensada pesada y en mayúsculas (Barlow Condensed); resto del texto en Barlow. Fuentes incluidas en `res/font`, sin dependencias.
-- Foto en placa de esquinas redondeadas con el tono del gafete a baja opacidad (reemplaza el recorte circular).
-- Tema Material 3 propio: tinta azul marino, papel frío, primario cobalto; modo oscuro con paleta propia (no inversión). Tarjetas con borde fino sin elevación; botón flotante en color primario sólido.
-- El detalle muestra un gafete grande (banda, foto y nombre) y los datos como campos con etiqueta pequeña en mayúsculas sobre el valor.
-- El diálogo de crear usuario es un gafete en blanco: banda cobalto con ranura, título en condensada y los dos campos.
+### RF10 – Mejora: identidad visual
+- Tema Material 3 propio: tinta azul marino, papel frío y primario cobalto; el modo oscuro tiene paleta propia (no es una inversión).
+- Nombres y encabezados en grotesca condensada pesada y en mayúsculas (Barlow Condensed); resto del texto en Barlow. Fuentes incluidas en `res/font`, sin dependencias.
+- Foto con esquinas redondeadas sobre una placa neutra (reemplaza el recorte circular).
+- Tarjetas con borde fino y sin elevación; botón flotante en color primario sólido.
+- El detalle muestra la foto y el nombre grandes en una tarjeta y los datos como campos con etiqueta pequeña en mayúsculas sobre el valor.
+- El diálogo de crear usuario usa el mismo tema: esquinas de 16 dp, título en condensada y los dos campos.
 - No cambian funciones ni textos existentes; contraste de texto ≥ 4.5:1 en claro y oscuro.
 
 ## 5. Requisitos no funcionales
@@ -112,6 +112,6 @@ Persistencia local, edición/eliminación, autenticación, soporte de orientaci�
 8. Desplazar hasta el final carga más usuarios (la lista pasa de 30 a más filas) sin saltar de posición; al llegar al total no pide más.
 9. Buscar «John» y desplazar: solo pagina si hay más de 30 resultados; una nueva búsqueda reinicia la lista.
 10. En modo avión, desplazar al final muestra un solo Toast (no uno por cada movimiento).
-11. La lista muestra cada fila con su banda de color y el mismo usuario conserva el color en el detalle.
-12. Modo oscuro: fondo azul noche, texto legible, bandas visibles y botón «+» legible.
+11. La lista muestra cada fila con foto de esquinas redondeadas y el nombre en condensada pesada.
+12. Modo oscuro: fondo azul noche, texto legible y botón «+» legible.
 13. Texto en tamaño de fuente grande del sistema (1.3): sin recortes en filas, detalle ni diálogo.

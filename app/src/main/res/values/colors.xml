@@ -11,10 +11,4 @@
     <color name="gf_primario_cont">#DDE2FF</color>
     <color name="gf_sobre_primario_cont">#0A1470</color>
     <color name="gf_secundario_cont">#E3E7F4</color>
-    <color name="gafete_cobalto">#2F4BFF</color>
-    <color name="gafete_mandarina">#FF6B2C</color>
-    <color name="gafete_turquesa">#00A88F</color>
-    <color name="gafete_magenta">#D6247F</color>
-    <color name="gafete_oro">#F2B705</color>
-    <color name="gafete_violeta">#7A4DFF</color>
 </resources>
