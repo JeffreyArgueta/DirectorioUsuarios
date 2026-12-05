@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
@@ -19,17 +18,8 @@
             android:orientation="vertical"
             android:padding="20dp">
 
-            <ImageView
-                android:id="@+id/imgDetalle"
-                android:layout_width="120dp"
-                android:layout_height="120dp"
-                android:layout_gravity="center_horizontal"
-                android:layout_marginBottom="16dp"
-                android:contentDescription="@string/foto_usuario"
-                android:src="@drawable/ic_usuario" />
-
             <TextView
-                android:id="@+id/txvNombreCompleto"
+                android:id="@+id/txvTitulo"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textAppearance="?attr/textAppearanceHeadlineSmall" />
@@ -38,11 +28,11 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="@string/etiqueta_usuario"
+                android:text="@string/etiqueta_contenido"
                 android:textAppearance="?attr/textAppearanceLabelLarge" />
 
             <TextView
-                android:id="@+id/txvUsuario"
+                android:id="@+id/txvContenido"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -51,11 +41,11 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="@string/etiqueta_correo"
+                android:text="@string/etiqueta_etiquetas"
                 android:textAppearance="?attr/textAppearanceLabelLarge" />
 
             <TextView
-                android:id="@+id/txvCorreo"
+                android:id="@+id/txvEtiquetas"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -64,11 +54,11 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="@string/etiqueta_telefono"
+                android:text="@string/etiqueta_vistas"
                 android:textAppearance="?attr/textAppearanceLabelLarge" />
 
             <TextView
-                android:id="@+id/txvTelefono"
+                android:id="@+id/txvVistas"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -77,11 +67,11 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="@string/etiqueta_edad"
+                android:text="@string/etiqueta_reacciones"
                 android:textAppearance="?attr/textAppearanceLabelLarge" />
 
             <TextView
-                android:id="@+id/txvEdad"
+                android:id="@+id/txvReacciones"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -90,63 +80,11 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="@string/etiqueta_genero"
+                android:text="@string/etiqueta_userid"
                 android:textAppearance="?attr/textAppearanceLabelLarge" />
 
             <TextView
-                android:id="@+id/txvGenero"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textAppearance="?attr/textAppearanceBodyLarge" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="@string/etiqueta_nacimiento"
-                android:textAppearance="?attr/textAppearanceLabelLarge" />
-
-            <TextView
-                android:id="@+id/txvNacimiento"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textAppearance="?attr/textAppearanceBodyLarge" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="@string/etiqueta_direccion"
-                android:textAppearance="?attr/textAppearanceLabelLarge" />
-
-            <TextView
-                android:id="@+id/txvDireccion"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textAppearance="?attr/textAppearanceBodyLarge" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="@string/etiqueta_empresa"
-                android:textAppearance="?attr/textAppearanceLabelLarge" />
-
-            <TextView
-                android:id="@+id/txvEmpresa"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textAppearance="?attr/textAppearanceBodyLarge" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="@string/etiqueta_cargo"
-                android:textAppearance="?attr/textAppearanceLabelLarge" />
-
-            <TextView
-                android:id="@+id/txvCargo"
+                android:id="@+id/txvUserId"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -160,4 +98,4 @@
             android:indeterminate="true"
             android:visibility="gone" />
     </FrameLayout>
-</ScrollView>
+</androidx.core.widget.NestedScrollView>

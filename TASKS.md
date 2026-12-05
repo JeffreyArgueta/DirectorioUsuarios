@@ -3,29 +3,29 @@
 Leyenda: `[ ]` pendiente. Puntos entre paréntesis = requerimiento de `SPEC.md`. Rama: `version-2`.
 
 ## Fase 1 – Capa de datos (RF1, 1.5 pts)
-- [ ] T1.1 Renombrar `data/Usuario.kt` → `Publicacion.kt` con `id`, `title`, `body`, `tags`, `reactions`, `views`, `userId` (nullable salvo `id`); crear `Reacciones`. Eliminar `Direccion` y `Empresa`.
-- [ ] T1.2 Renombrar `RespuestaUsuarios` → `RespuestaPublicaciones` (`posts`, `total`).
-- [ ] T1.3 Renombrar `NuevoUsuario` → `NuevaPublicacion(title, body, userId)`.
-- [ ] T1.4 Crear `data/Comentario.kt` (`Comentario`, `AutorComentario`) y `data/RespuestaComentarios.kt`.
-- [ ] T1.5 Renombrar `ServicioUsuarios` → `ServicioPublicaciones` con `listar`, `detalle`, `buscar`, `comentarios`, `crear` (rutas `posts…`).
-- [ ] T1.6 Ajustar `ClienteApi` al nuevo servicio (URL base sin cambios).
-- [ ] T1.7 Confirmar que `INTERNET` sigue en el manifiesto.
+- [x] T1.1 Renombrar `data/Usuario.kt` → `Publicacion.kt` con `id`, `title`, `body`, `tags`, `reactions`, `views`, `userId` (nullable salvo `id`); crear `Reacciones`. Eliminar `Direccion` y `Empresa`.
+- [x] T1.2 Renombrar `RespuestaUsuarios` → `RespuestaPublicaciones` (`posts`, `total`).
+- [x] T1.3 Renombrar `NuevoUsuario` → `NuevaPublicacion(title, body, userId)`.
+- [x] T1.4 Crear `data/Comentario.kt` (`Comentario`, `AutorComentario`) y `data/RespuestaComentarios.kt`.
+- [x] T1.5 Renombrar `ServicioUsuarios` → `ServicioPublicaciones` con `listar`, `detalle`, `buscar`, `comentarios`, `crear` (rutas `posts…`).
+- [x] T1.6 Ajustar `ClienteApi` al nuevo servicio (URL base sin cambios).
+- [x] T1.7 Confirmar que `INTERNET` sigue en el manifiesto.
 
 ## Fase 2 – Listado y carga/errores (RF2 3 pts, RF6 1 pt)
-- [ ] T2.1 Renombrar `UsuariosViewModel` → `PublicacionesViewModel`, `EstadoUsuarios` → `EstadoPublicaciones`; `cargarPublicaciones()`.
-- [ ] T2.2 Crear `item_publicacion.xml` (`txvTitulo`, `txvVistas`, `txvEtiquetas`) y borrar `item_usuario.xml`.
-- [ ] T2.3 Renombrar `AdaptadorUsuario` → `AdaptadorPublicacion`: título, «Vistas: N», etiquetas unidas con `for`, texto «Sin etiquetas» si no hay; quitar Glide.
-- [ ] T2.4 `activity_main.xml`: `rcvUsuarios` → `rcvPublicaciones`; actualizar `tools:listitem`.
-- [ ] T2.5 `MainActivity`: usar los nombres nuevos, ViewModel, adaptador y binding.
-- [ ] T2.6 Strings: `vistas`, `sin_etiquetas`, `hint_buscar` («Buscar publicación»), `sin_resultados` («No se encontraron publicaciones»).
+- [x] T2.1 Renombrar `UsuariosViewModel` → `PublicacionesViewModel`, `EstadoUsuarios` → `EstadoPublicaciones`; `cargarPublicaciones()`.
+- [x] T2.2 Crear `item_publicacion.xml` (`txvTitulo`, `txvVistas`, `txvEtiquetas`) y borrar `item_usuario.xml`.
+- [x] T2.3 Renombrar `AdaptadorUsuario` → `AdaptadorPublicacion`: título, «Vistas: N», etiquetas unidas con `for`, texto «Sin etiquetas» si no hay; quitar Glide.
+- [x] T2.4 `activity_main.xml`: `rcvUsuarios` → `rcvPublicaciones`; actualizar `tools:listitem`.
+- [x] T2.5 `MainActivity`: usar los nombres nuevos, ViewModel, adaptador y binding.
+- [x] T2.6 Strings: `vistas`, `sin_etiquetas`, `hint_buscar` («Buscar publicación»), `sin_resultados` («No se encontraron publicaciones»).
 - [ ] T2.7 Probar: lista con título, vistas y etiquetas; modo avión muestra Toast sin cierre.
 
 ## Fase 3 – Detalle (RF3, 2 pts)
-- [ ] T3.1 `activity_detalle.xml`: título, contenido, etiquetas, vistas, reacciones y `userId`; quitar `imgDetalle` y campos de usuario.
-- [ ] T3.2 Strings: `etiqueta_titulo`, `etiqueta_contenido`, `etiqueta_etiquetas`, `etiqueta_reacciones`, `reacciones`, `etiqueta_userid`.
-- [ ] T3.3 `DetalleViewModel`: tipos `Publicacion`; `EstadoDetalle.Exito(publicacion, comentarios)`; `cargar(id)` una sola vez.
-- [ ] T3.4 `DetalleActivity`: pintar los campos nuevos (nulos → «No disponible»); renombrar el extra a `EXTRA_PUBLICACION_ID = "publicacionId"`.
-- [ ] T3.5 `MainActivity`: lanzar `DetalleActivity` con el extra nuevo.
+- [x] T3.1 `activity_detalle.xml`: título, contenido, etiquetas, vistas, reacciones y `userId`; quitar `imgDetalle` y campos de usuario.
+- [x] T3.2 Strings: `etiqueta_titulo`, `etiqueta_contenido`, `etiqueta_etiquetas`, `etiqueta_reacciones`, `reacciones`, `etiqueta_userid`.
+- [x] T3.3 `DetalleViewModel`: tipos `Publicacion`; `EstadoDetalle.Exito(publicacion, comentarios)`; `cargar(id)` una sola vez.
+- [x] T3.4 `DetalleActivity`: pintar los campos nuevos (nulos → «No disponible»); renombrar el extra a `EXTRA_PUBLICACION_ID = "publicacionId"`.
+- [x] T3.5 `MainActivity`: lanzar `DetalleActivity` con el extra nuevo.
 - [ ] T3.6 Probar: el detalle coincide con la fila tocada; id inválido no rompe; error de red muestra Toast.
 
 ## Fase 4 – Búsqueda (RF4, 1.5 pts)

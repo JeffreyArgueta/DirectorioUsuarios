@@ -11,8 +11,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import com.bumptech.glide.Glide
-import com.example.directoriousuarios.data.Usuario
+import com.example.directoriousuarios.data.Publicacion
 import com.example.directoriousuarios.databinding.ActivityDetalleBinding
 import kotlinx.coroutines.launch
 
@@ -27,7 +26,7 @@ class DetalleActivity : AppCompatActivity() {
         setContentView(binding.root)
         ajustarInsets()
 
-        val id = intent.getIntExtra(EXTRA_USUARIO_ID, -1)
+        val id = intent.getIntExtra(EXTRA_PUBLICACION_ID, -1)
         if (id < 0) {
             Toast.makeText(this, getString(R.string.error_id_invalido), Toast.LENGTH_LONG).show()
             finish()
@@ -87,7 +86,7 @@ class DetalleActivity : AppCompatActivity() {
             is EstadoDetalle.Exito -> {
                 binding.progreso.visibility = View.GONE
                 binding.grupoDetalle.visibility = View.VISIBLE
-                mostrarUsuario(estado.usuario)
+                mostrarPublicacion(estado.publicacion)
             }
         }
     }
@@ -99,47 +98,32 @@ class DetalleActivity : AppCompatActivity() {
         return valor
     }
 
-    private fun mostrarUsuario(usuario: Usuario?) {
-        if (usuario == null) {
-            binding.txvNombreCompleto.text = getString(R.string.no_disponible)
+    private fun mostrarPublicacion(publicacion: Publicacion?) {
+        if (publicacion == null) {
+            binding.txvTitulo.text = getString(R.string.no_disponible)
             return
         }
 
-        Glide.with(this)
-            .load(usuario.image)
-            .placeholder(R.drawable.ic_usuario)
-            .error(R.drawable.ic_usuario)
-            .circleCrop()
-            .into(binding.imgDetalle)
+        binding.txvTitulo.text = texto(publicacion.title)
+        binding.txvContenido.text = texto(publicacion.body)
+        binding.txvEtiquetas.text = texto(unirEtiquetas(publicacion.tags))
+        binding.txvVistas.text = texto(publicacion.views?.toString())
 
-        val nombre = "${usuario.firstName ?: ""} ${usuario.lastName ?: ""}".trim()
-        binding.txvNombreCompleto.text = texto(nombre)
-        binding.txvUsuario.text = texto(usuario.username)
-        binding.txvCorreo.text = texto(usuario.email)
-        binding.txvTelefono.text = texto(usuario.phone)
-        binding.txvEdad.text = texto(usuario.age?.toString())
-        binding.txvGenero.text = texto(usuario.gender)
-        binding.txvNacimiento.text = texto(usuario.birthDate)
-
-        val direccion = usuario.address
-        if (direccion == null) {
-            binding.txvDireccion.text = getString(R.string.no_disponible)
+        val reacciones = publicacion.reactions
+        if (reacciones == null) {
+            binding.txvReacciones.text = getString(R.string.no_disponible)
         } else {
-            val partes = mutableListOf<String>()
-            val campos = listOf(direccion.address, direccion.city, direccion.state, direccion.country)
-            for (campo in campos) {
-                if (!campo.isNullOrBlank()) {
-                    partes.add(campo)
-                }
-            }
-            binding.txvDireccion.text = texto(partes.joinToString(", "))
+            binding.txvReacciones.text = getString(
+                R.string.reacciones,
+                reacciones.likes ?: 0,
+                reacciones.dislikes ?: 0
+            )
         }
 
-        binding.txvEmpresa.text = texto(usuario.company?.name)
-        binding.txvCargo.text = texto(usuario.company?.title)
+        binding.txvUserId.text = texto(publicacion.userId?.toString())
     }
 
     companion object {
-        const val EXTRA_USUARIO_ID = "usuarioId"
+        const val EXTRA_PUBLICACION_ID = "publicacionId"
     }
 }

@@ -2,7 +2,8 @@ package com.example.directoriousuarios
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.directoriousuarios.data.Usuario
+import com.example.directoriousuarios.data.Comentario
+import com.example.directoriousuarios.data.Publicacion
 import com.example.directoriousuarios.services.ClienteApi
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -12,7 +13,7 @@ import kotlinx.coroutines.launch
 
 sealed interface EstadoDetalle {
     data object Cargando : EstadoDetalle
-    data class Exito(val usuario: Usuario?) : EstadoDetalle
+    data class Exito(val publicacion: Publicacion?, val comentarios: List<Comentario>) : EstadoDetalle
 }
 
 class DetalleViewModel : ViewModel() {
@@ -33,12 +34,12 @@ class DetalleViewModel : ViewModel() {
         viewModelScope.launch {
             _estado.value = EstadoDetalle.Cargando
             try {
-                val usuario = ClienteApi.servicio.detalle(id)
-                _estado.value = EstadoDetalle.Exito(usuario)
+                val publicacion = ClienteApi.servicio.detalle(id)
+                _estado.value = EstadoDetalle.Exito(publicacion, emptyList())
             } catch (error: CancellationException) {
                 throw error
             } catch (error: Exception) {
-                _estado.value = EstadoDetalle.Exito(null)
+                _estado.value = EstadoDetalle.Exito(null, emptyList())
                 _mensajeError.value = mensajeDeError(error)
             }
         }
