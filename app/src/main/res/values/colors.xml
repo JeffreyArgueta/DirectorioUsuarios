@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="gf_fondo">#F3F5F9</color>
+    <color name="gf_superficie">#FFFFFF</color>
+    <color name="gf_tinta">#101A33</color>
+    <color name="gf_tinta_suave">#4C5675</color>
+    <color name="gf_borde">#D5DAE8</color>
+    <color name="gf_borde_fuerte">#8790AB</color>
+    <color name="gf_primario">#2438C8</color>
+    <color name="gf_sobre_primario">#FFFFFF</color>
+    <color name="gf_primario_cont">#DDE2FF</color>
+    <color name="gf_sobre_primario_cont">#0A1470</color>
+    <color name="gf_secundario_cont">#E3E7F4</color>
+    <color name="gafete_cobalto">#2F4BFF</color>
+    <color name="gafete_mandarina">#FF6B2C</color>
+    <color name="gafete_turquesa">#00A88F</color>
+    <color name="gafete_magenta">#D6247F</color>
+    <color name="gafete_oro">#F2B705</color>
+    <color name="gafete_violeta">#7A4DFF</color>
+</resources>

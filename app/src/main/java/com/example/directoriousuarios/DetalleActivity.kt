@@ -1,17 +1,21 @@
 package com.example.directoriousuarios
 
+import android.content.res.ColorStateList
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.graphics.ColorUtils
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.bumptech.glide.Glide
+import com.bumptech.glide.load.resource.bitmap.CenterCrop
+import com.bumptech.glide.load.resource.bitmap.RoundedCorners
 import com.example.directoriousuarios.data.Usuario
 import com.example.directoriousuarios.databinding.ActivityDetalleBinding
 import kotlinx.coroutines.launch
@@ -105,11 +109,17 @@ class DetalleActivity : AppCompatActivity() {
             return
         }
 
+        val color = colorGafete(this, usuario.id)
+        binding.bandaGafete.setBackgroundColor(color)
+        binding.imgDetalle.backgroundTintList =
+            ColorStateList.valueOf(ColorUtils.setAlphaComponent(color, 64))
+
+        val radio = (14 * resources.displayMetrics.density).toInt()
         Glide.with(this)
             .load(usuario.image)
             .placeholder(R.drawable.ic_usuario)
             .error(R.drawable.ic_usuario)
-            .circleCrop()
+            .transform(CenterCrop(), RoundedCorners(radio))
             .into(binding.imgDetalle)
 
         val nombre = "${usuario.firstName ?: ""} ${usuario.lastName ?: ""}".trim()

@@ -135,3 +135,20 @@ En `gradle/libs.versions.toml` y `app/build.gradle.kts`:
 - ViewModel + `StateFlow`: justificado por consulta asíncrona con varios estados (guía §4).
 - Formulario de creación como diálogo: acción puntual de dos campos, sin pantalla extra.
 - Detalle consulta la API (no reutiliza el objeto de la lista) por requerimiento.
+
+## 10. Identidad visual «Gafete»
+Cada persona es un gafete de congreso. Material 3 sigue gobernando estructura, navegación y controles; la personalidad vive en color, forma, tipografía y un gesto firma.
+
+**Gesto firma.** Banda de color sólido con ranura troquelada al tope de la fila (16 dp) y del gafete del detalle (36 dp). `colorGafete(contexto, id)` (en `Formato.kt`) elige uno de seis tonos con `floorMod(id, 6)`: cobalto, mandarina, turquesa, magenta, oro y violeta (`gafete_*`). La ranura (`bg_ranura`) toma el color de fondo de la ventana, como un hueco que deja ver lo que hay detrás.
+
+**Color (roles Material).** Claro: papel frío `#F3F5F9`, tarjetas `#FFFFFF`, tinta `#101A33`, tinta suave `#4C5675`, primario cobalto `#2438C8`. Oscuro: azul noche `#0A1128`, superficie `#131C3A`, tinta `#E8ECFA`, primario `#A9B6FF`. Colores en `values/colors.xml` y `values-night/colors.xml` (`gf_*`); un solo `themes.xml`. Contrastes calculados de texto principal y secundario: 6.6:1 a 17:1 en claro y 7.5:1 a 15.8:1 en oscuro.
+
+**Tipografía.** Barlow Condensed ExtraBold en mayúsculas para nombres y encabezados; Barlow Condensed Bold para títulos; Barlow (400/500/700) para cuerpo y etiquetas. Archivos estáticos en `res/font` (licencia SIL OFL), familia `barlow.xml`. Las apariencias propias están en `type.xml` y se asignan a los roles Material en el tema (`textAppearance*`).
+
+**Forma y elevación.** Tarjetas `Widget.Directorio.Card` (borde fino `colorOutlineVariant`, sin elevación, esquinas Material). Foto en placa `bg_foto` (esquinas 10 dp) teñida con el tono del gafete a 25 % de opacidad; la imagen se recorta con `CenterCrop` + `RoundedCorners` de Glide. FAB en `Widget.Material3.FloatingActionButton.Primary`.
+
+**Detalle.** Gafete grande (banda, foto de 128 dp, nombre en `HeadlineLarge`) y debajo los datos como pares etiqueta (`CampoEtiqueta`, 13 sp, mayúsculas, tinta suave) y valor (cuerpo).
+
+**Pantalla principal.** Encabezado con `app_name` (`HeadlineMedium`), búsqueda estándar, lista de gafetes y FAB.
+
+**Restricciones respetadas.** Sin dependencias nuevas (fuentes y colores son recursos), modo claro y oscuro con paleta propia, funciones y textos sin cambios.
