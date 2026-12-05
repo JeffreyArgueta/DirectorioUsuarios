@@ -26,7 +26,6 @@ class DetalleActivity : AppCompatActivity() {
         binding = ActivityDetalleBinding.inflate(layoutInflater)
         setContentView(binding.root)
         ajustarInsets()
-        title = getString(R.string.titulo_detalle)
 
         val id = intent.getIntExtra(EXTRA_USUARIO_ID, -1)
         if (id < 0) {
