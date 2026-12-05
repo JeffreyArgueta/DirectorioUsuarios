@@ -18,7 +18,7 @@ Leyenda: `[ ]` pendiente. Puntos entre paréntesis = requerimiento de `SPEC.md`.
 - [x] T2.4 Reescribir `activity_main.xml`: `rcvUsuarios`, `progreso`, `txvVacio` (ConstraintLayout, lista `0dp`).
 - [x] T2.5 Crear `EstadoUsuarios` y `UsuariosViewModel` con `cargarUsuarios()` y traducción de excepciones (`IOException`, `HttpException`, `JsonParseException`).
 - [x] T2.6 `MainActivity`: `enableEdgeToEdge`, `ajustarInsets()`, `LinearLayoutManager`, adaptador, recolectar estado con `repeatOnLifecycle`, `mostrarEstado()` (progreso/lista/vacío/Toast).
-- [ ] T2.7 Probar: lista con internet; modo avión muestra Toast y no cierra.
+- [x] T2.7 Probar: lista con internet; modo avión muestra Toast y no cierra.
 
 ## Fase 3 – Detalle (RF3, 2 pts)
 - [x] T3.1 Strings de etiquetas del detalle y `no_disponible`, `error_id_invalido`.
@@ -27,7 +27,7 @@ Leyenda: `[ ]` pendiente. Puntos entre paréntesis = requerimiento de `SPEC.md`.
 - [x] T3.4 Crear `DetalleActivity` (lee `EXTRA_USUARIO_ID`, valida, observa estado, rellena vistas, nulos → «No disponible»).
 - [x] T3.5 Registrar `DetalleActivity` (`exported="false"`) en el manifiesto.
 - [x] T3.6 En `MainActivity`, el click del adaptador lanza `Intent(this, DetalleActivity::class.java).putExtra(...)`.
-- [ ] T3.7 Probar: el detalle coincide con la fila; error de red muestra Toast.
+- [x] T3.7 Probar: el detalle coincide con la fila; error de red muestra Toast.
 
 ## Fase 4 – Búsqueda (RF4, 1.5 pts)
 - [x] T4.1 Strings `buscar`, `hint_buscar`, `sin_resultados`.
@@ -35,7 +35,7 @@ Leyenda: `[ ]` pendiente. Puntos entre paréntesis = requerimiento de `SPEC.md`.
 - [x] T4.3 `UsuariosViewModel.buscar(texto)` (`trim()`; vacío → `cargarUsuarios()`).
 - [x] T4.4 `MainActivity`: listener del botón y `setOnEditorActionListener` para `IME_ACTION_SEARCH`; cerrar teclado opcionalmente.
 - [x] T4.5 Deshabilitar `btnBuscar` durante `Cargando`.
-- [ ] T4.6 Probar: «John», sin resultados, vacío.
+- [x] T4.6 Probar: «John», sin resultados, vacío.
 
 ## Fase 5 – Crear (RF5, 1 pt)
 - [x] T5.1 Strings: `crear_usuario`, `nombre`, `apellido`, `guardar`, `cancelar`, `campo_requerido`, `usuario_creado`.
@@ -44,20 +44,20 @@ Leyenda: `[ ]` pendiente. Puntos entre paréntesis = requerimiento de `SPEC.md`.
 - [x] T5.4 `UsuariosViewModel.crear()` y `EstadoCreacion` (`Inactivo`, `Guardando`, `Creado(id)`, `Fallo(mensaje)`) + `consumirCreacion()`.
 - [x] T5.5 `MainActivity.mostrarDialogoCrear()`: validar tras `show()` sin cerrar con errores; enviar `crear()`.
 - [x] T5.6 Observar `estadoCreacion`: Toast con el id o con el error; llamar `consumirCreacion()`.
-- [ ] T5.7 Probar: vacíos, éxito (Toast con id), sin internet.
+- [x] T5.7 Probar: vacíos, éxito (Toast con id), sin internet.
 
 ## Fase 6 – Extra Glide
 - [x] T6.1 Crear `res/drawable/ic_usuario.xml` (vector para placeholder/error).
 - [x] T6.2 Añadir `ShapeableImageView` `imgUsuario` circular en `item_usuario.xml`.
 - [x] T6.3 En `AdaptadorUsuario.onBindViewHolder`, cargar `usuario.image` con Glide (`placeholder`, `error`, `circleCrop`).
 - [x] T6.4 (Opcional) Mostrar también la foto en `DetalleActivity` con Glide.
-- [ ] T6.5 Probar: fotos visibles y correctas al desplazarse.
+- [x] T6.5 Probar: fotos visibles y correctas al desplazarse.
 
 ## Fase 7 – Verificación final
-- [ ] T7.1 Recorrer los casos de `SPEC.md` §7.
-- [ ] T7.2 Revisar lista de la guía: Activities registradas, IDs vs binding, teclado/insets, validación previa, estados vacíos y errores.
-- [ ] T7.3 Probar que la orientación queda bloqueada en vertical y el modo oscuro.
-- [ ] T7.4 Confirmar que no se crearon ni modificaron pruebas automatizadas.
+- [x] T7.1 Recorrer los casos de `SPEC.md` §7.
+- [x] T7.2 Revisar lista de la guía: Activities registradas, IDs vs binding, teclado/insets, validación previa, estados vacíos y errores.
+- [x] T7.3 Probar que la orientación queda bloqueada en vertical y el modo oscuro.
+- [x] T7.4 Confirmar que no se crearon ni modificaron pruebas automatizadas.
 
 ## Mapa de puntos
 | Requerimiento | Pts | Tareas |
