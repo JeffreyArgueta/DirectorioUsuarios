@@ -1,0 +1,71 @@
+# TASKS – Directorio de Usuarios
+
+Leyenda: `[ ]` pendiente. Puntos entre paréntesis = requerimiento de `SPEC.md`.
+
+## Fase 1 – Configuración (RF1, 1.5 pts)
+- [x] T1.1 Agregar a `gradle/libs.versions.toml` versiones y alias: retrofit `3.0.0`, converter-gson `3.0.0`, glide (estable, >7 días), lifecycle-viewmodel-ktx.
+- [x] T1.2 Declarar las dependencias en `app/build.gradle.kts` con `implementation(libs...)`.
+- [x] T1.3 Añadir `<uses-permission android:name="android.permission.INTERNET" />` en `AndroidManifest.xml` bajo `<manifest>`.
+- [x] T1.4 Crear `data/Usuario.kt`, `Direccion`, `Empresa`, `RespuestaUsuarios.kt`, `NuevoUsuario.kt`.
+- [x] T1.5 Crear `services/ServicioUsuarios.kt` (`listar`, `detalle`, `buscar`, `crear`).
+- [x] T1.6 Crear `services/ClienteApi.kt` (Retrofit + `GsonConverterFactory`, base `https://dummyjson.com/`).
+- [x] T1.7 Sincronizar y compilar (`./gradlew assembleDebug`).
+
+## Fase 2 – Listado y carga/errores (RF2 3 pts, RF6 1 pt)
+- [ ] T2.1 Añadir strings: título, estado vacío, `error_sin_conexion`, `error_servidor`, `error_respuesta_invalida`, `error_desconocido`.
+- [ ] T2.2 Crear `res/layout/item_usuario.xml` (card; `txvNombre`, `txvApellido`, `txvCorreo`; espacio para `imgUsuario`).
+- [ ] T2.3 Crear `adaptadores/AdaptadorUsuario.kt` con `alSeleccionar`.
+- [ ] T2.4 Reescribir `activity_main.xml`: `rcvUsuarios`, `progreso`, `txvVacio` (ConstraintLayout, lista `0dp`).
+- [ ] T2.5 Crear `EstadoUsuarios` y `UsuariosViewModel` con `cargarUsuarios()` y traducción de excepciones (`IOException`, `HttpException`, `JsonParseException`).
+- [ ] T2.6 `MainActivity`: `enableEdgeToEdge`, `ajustarInsets()`, `LinearLayoutManager`, adaptador, recolectar estado con `repeatOnLifecycle`, `mostrarEstado()` (progreso/lista/vacío/Toast).
+- [ ] T2.7 Probar: lista con internet; modo avión muestra Toast y no cierra.
+
+## Fase 3 – Detalle (RF3, 2 pts)
+- [ ] T3.1 Strings de etiquetas del detalle y `no_disponible`, `error_id_invalido`.
+- [ ] T3.2 Crear `activity_detalle.xml` (ScrollView + LinearLayout, `imgDetalle`, textos, `progreso`).
+- [ ] T3.3 Crear `EstadoDetalle` y `DetalleViewModel.cargar(id)`.
+- [ ] T3.4 Crear `DetalleActivity` (lee `EXTRA_USUARIO_ID`, valida, observa estado, rellena vistas, nulos → «No disponible»).
+- [ ] T3.5 Registrar `DetalleActivity` (`exported="false"`) en el manifiesto.
+- [ ] T3.6 En `MainActivity`, el click del adaptador lanza `Intent(this, DetalleActivity::class.java).putExtra(...)`.
+- [ ] T3.7 Probar: el detalle coincide con la fila; error de red muestra Toast.
+
+## Fase 4 – Búsqueda (RF4, 1.5 pts)
+- [ ] T4.1 Strings `buscar`, `hint_buscar`, `sin_resultados`.
+- [ ] T4.2 Agregar a `activity_main.xml`: `tilBusqueda`/`edtBusqueda` (`imeOptions=actionSearch`) y `btnBuscar`; anclar la lista debajo.
+- [ ] T4.3 `UsuariosViewModel.buscar(texto)` (`trim()`; vacío → `cargarUsuarios()`).
+- [ ] T4.4 `MainActivity`: listener del botón y `setOnEditorActionListener` para `IME_ACTION_SEARCH`; cerrar teclado opcionalmente.
+- [ ] T4.5 Deshabilitar `btnBuscar` durante `Cargando`.
+- [ ] T4.6 Probar: «John», sin resultados, vacío.
+
+## Fase 5 – Crear (RF5, 1 pt)
+- [ ] T5.1 Strings: `crear_usuario`, `nombre`, `apellido`, `guardar`, `cancelar`, `campo_requerido`, `usuario_creado`.
+- [ ] T5.2 Crear `dialog_crear_usuario.xml` (`tilNombre/edtNombre`, `tilApellido/edtApellido`).
+- [ ] T5.3 Agregar `fabAgregar` a `activity_main.xml` (con `contentDescription`, sin tapar la última fila).
+- [ ] T5.4 `UsuariosViewModel.crear()` y `EstadoCreacion` (`Inactivo`, `Guardando`, `Creado(id)`, `Fallo(mensaje)`) + `consumirCreacion()`.
+- [ ] T5.5 `MainActivity.mostrarDialogoCrear()`: validar tras `show()` sin cerrar con errores; enviar `crear()`.
+- [ ] T5.6 Observar `estadoCreacion`: Toast con el id o con el error; llamar `consumirCreacion()`.
+- [ ] T5.7 Probar: vacíos, éxito (Toast con id), sin internet.
+
+## Fase 6 – Extra Glide
+- [ ] T6.1 Crear `res/drawable/ic_usuario.xml` (vector para placeholder/error).
+- [ ] T6.2 Añadir `ShapeableImageView` `imgUsuario` circular en `item_usuario.xml`.
+- [ ] T6.3 En `AdaptadorUsuario.onBindViewHolder`, cargar `usuario.image` con Glide (`placeholder`, `error`, `circleCrop`).
+- [ ] T6.4 (Opcional) Mostrar también la foto en `DetalleActivity` con Glide.
+- [ ] T6.5 Probar: fotos visibles y correctas al desplazarse.
+
+## Fase 7 – Verificación final
+- [ ] T7.1 Recorrer los casos de `SPEC.md` §7.
+- [ ] T7.2 Revisar lista de la guía: Activities registradas, IDs vs binding, teclado/insets, validación previa, estados vacíos y errores.
+- [ ] T7.3 Probar rotación de pantalla y modo oscuro.
+- [ ] T7.4 Confirmar que no se crearon ni modificaron pruebas automatizadas.
+
+## Mapa de puntos
+| Requerimiento | Pts | Tareas |
+| --- | --- | --- |
+| Configuración | 1.5 | T1.* |
+| Listado | 3 | T2.* |
+| Detalle | 2 | T3.* |
+| Búsqueda | 1.5 | T4.* |
+| Crear | 1 | T5.* |
+| Carga y errores | 1 | T2.1, T2.5–T2.7 y errores en T3–T5 |
+| Extra Glide | – | T6.* |

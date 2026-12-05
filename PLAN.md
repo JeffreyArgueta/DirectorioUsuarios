@@ -1,0 +1,57 @@
+# PLAN – Directorio de Usuarios
+
+Orden de implementación pensado para que cada fase deje la app compilando y con algo comprobable manualmente. Detalles técnicos en `DESIGN.md`; criterios en `SPEC.md`; desglose en `TASKS.md`.
+
+## Punto de partida
+Proyecto Android Studio ya creado: `namespace com.example.directoriousuarios`, `minSdk 26`, View Binding activo, Material y ConstraintLayout presentes, `MainActivity` vacía con `activity_main.xml` de plantilla. Faltan: INTERNET, Retrofit/Gson, Glide, ViewModel/corrutinas y todo el código de la app.
+
+## Fases
+
+### Fase 1 – Configuración (RF1)
+1. Agregar dependencias (Retrofit, converter-gson, Glide, Lifecycle ViewModel) al catálogo de versiones y a `app/build.gradle.kts`.
+2. Declarar `INTERNET` en el manifiesto.
+3. Crear modelos `data/`, interfaz `ServicioUsuarios` y `ClienteApi`.
+4. Verificar: sincronizar Gradle y compilar.
+
+### Fase 2 – Listado (RF2) + carga/errores base (RF6)
+1. `strings.xml` con textos de listado y errores.
+2. `item_usuario.xml`, `AdaptadorUsuario` (sin Glide aún o con Glide, ver Fase 6).
+3. `activity_main.xml` con `rcvUsuarios`, `progreso`, `txvVacio`.
+4. `UsuariosViewModel` (estado, `cargarUsuarios()`, traducción de errores).
+5. `MainActivity`: insets, adaptador, observar `StateFlow` con `repeatOnLifecycle`, Toast en error.
+6. Verificar: lista visible; modo avión → Toast sin cierre.
+
+### Fase 3 – Detalle (RF3)
+1. `activity_detalle.xml`, `DetalleViewModel`, `DetalleActivity`, registro en manifiesto.
+2. Click de fila → `Intent` con `EXTRA_USUARIO_ID`.
+3. Verificar: el detalle coincide con la fila; id inválido no rompe.
+
+### Fase 4 – Búsqueda (RF4)
+1. Agregar `tilBusqueda/edtBusqueda` y `btnBuscar` al layout; `buscar()` en el ViewModel.
+2. Soportar `IME_ACTION_SEARCH` y texto vacío → listado completo.
+3. Verificar: «John», texto sin resultados, vacío.
+
+### Fase 5 – Crear (RF5)
+1. `fabAgregar`, `dialog_crear_usuario.xml`, `crear()` y `estadoCreacion` en el ViewModel.
+2. Validación, Toast con el `id`, `consumirCreacion()`.
+3. Verificar: campos vacíos, éxito, error de red.
+
+### Fase 6 – Extra Glide
+1. Vector `ic_usuario`, `ShapeableImageView` circular en la fila, carga con Glide y placeholder/error.
+2. Verificar: fotos visibles y sin parpadeos al desplazarse.
+
+### Fase 7 – Verificación final
+Ejecutar la lista de comprobación manual de `SPEC.md` §7 y la de la guía (Activity registrada, IDs vs binding, teclado, validación, estados vacíos/errores). Rotación de pantalla. Modo oscuro.
+
+## Riesgos y mitigaciones
+| Riesgo | Mitigación |
+| --- | --- |
+| Campos faltantes/nulos en JSON | Propiedades nullable; `users` nullable → lista vacía. |
+| Aviso de creación repetido tras rotar | Estado `Creado` consumido explícitamente. |
+| Cambio de versión de dependencias incompatible con AGP 9.5.3 | Sincronizar tras cada dependencia; elegir versiones con más de 7 días. |
+| Texto de búsqueda con espacios/caracteres especiales | `trim()` y `@Query` codifica la URL. |
+| Cleartext/HTTPS | La API usa HTTPS; no se requiere `usesCleartextTraffic`. |
+| Doble envío al crear | Deshabilitar «Guardar» durante `Guardando`. |
+
+## Reglas que se respetan
+Sin Compose, sin pruebas automatizadas escritas, sin dependencias adicionales a las pedidas, Material por defecto, cadenas en `strings.xml`, estilo Kotlin explícito.

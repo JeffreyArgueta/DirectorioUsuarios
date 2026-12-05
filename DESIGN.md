@@ -1,0 +1,126 @@
+# DESIGN – Directorio de Usuarios
+
+Sigue `guia_android_kotlin_xml.md`: Activity → ViewModel → servicio Retrofit → API; Kotlin explícito (`if`/`for`/`when`), Material por defecto, nombres de IDs con prefijo de tipo.
+
+## 1. Estructura de paquetes (`com.example.directoriousuarios`)
+```
+MainActivity.kt              listado, búsqueda, crear
+DetalleActivity.kt           detalle de un usuario
+UsuariosViewModel.kt         estado de lista/búsqueda/creación
+DetalleViewModel.kt          estado del detalle
+adaptadores/AdaptadorUsuario.kt
+data/Usuario.kt              modelos Gson
+data/RespuestaUsuarios.kt
+data/NuevoUsuario.kt
+services/ServicioUsuarios.kt interfaz Retrofit
+services/ClienteApi.kt       object con Retrofit
+```
+
+## 2. Modelos (`data/`)
+```kotlin
+data class Usuario(
+    val id: Int,
+    val firstName: String?,
+    val lastName: String?,
+    val email: String?,
+    val image: String?,
+    val username: String?,
+    val phone: String?,
+    val age: Int?,
+    val gender: String?,
+    val birthDate: String?,
+    val address: Direccion?,
+    val company: Empresa?
+)
+data class Direccion(val address: String?, val city: String?, val state: String?, val country: String?)
+data class Empresa(val name: String?, val title: String?, val department: String?)
+data class RespuestaUsuarios(val users: List<Usuario>?, val total: Int?)
+data class NuevoUsuario(val firstName: String, val lastName: String)
+```
+Los nombres de propiedad coinciden con el JSON, por lo que no hace falta `@SerializedName`. En la respuesta de `add`, `id` se lee con `Usuario`.
+
+## 3. Servicio Retrofit (`services/`)
+```kotlin
+interface ServicioUsuarios {
+    @GET("users") suspend fun listar(): RespuestaUsuarios
+    @GET("users/{id}") suspend fun detalle(@Path("id") id: Int): Usuario
+    @GET("users/search") suspend fun buscar(@Query("q") texto: String): RespuestaUsuarios
+    @POST("users/add") suspend fun crear(@Body usuario: NuevoUsuario): Usuario
+}
+```
+`object ClienteApi { val servicio by lazy { Retrofit.Builder().baseUrl("https://dummyjson.com/").addConverterFactory(GsonConverterFactory.create()).build().create(ServicioUsuarios::class.java) } }`
+
+## 4. Estado y ViewModels
+```kotlin
+sealed interface EstadoUsuarios {
+    data object Cargando : EstadoUsuarios
+    data class Exito(val usuarios: List<Usuario>) : EstadoUsuarios
+    data class Error(val mensaje: Int) : EstadoUsuarios   // R.string.*
+}
+```
+- `UsuariosViewModel`: `estado: StateFlow<EstadoUsuarios>`; `cargarUsuarios()`, `buscar(texto)` (vacío → `cargarUsuarios()`), `crear(nombre, apellido)`.
+- Creación: `estadoCreacion: StateFlow<EstadoCreacion>` con `Inactivo`, `Guardando`, `Creado(id)`, `Fallo(mensaje)`. La Activity muestra el Toast y llama a `consumirCreacion()` para volver a `Inactivo` (evita repetir el aviso al recrearse).
+- `DetalleViewModel`: `estado: StateFlow<EstadoDetalle>` (`Cargando`, `Exito(usuario)`, `Error(mensaje)`); `cargar(id)` se llama solo si aún no hay datos.
+- Traducción de errores en una función compartida:
+  - `IOException` → `error_sin_conexion`
+  - `HttpException` → `error_servidor`
+  - `JsonParseException` → `error_respuesta_invalida`
+  - cualquier otra → `error_desconocido`
+- Respuesta con `users == null` se trata como lista vacía.
+- Las corrutinas usan `viewModelScope.launch`; Retrofit `suspend` ya sale del hilo principal.
+
+## 5. Pantallas
+
+### 5.1 `activity_main.xml` (ConstraintLayout, `id=main`)
+```
+[ tilBusqueda(edtBusqueda) ][ btnBuscar ]
+[ progreso (CircularProgressIndicator, gone) ]
+[ rcvUsuarios (0dp x 0dp, entre búsqueda y borde) ]
+[ txvVacio (gone, centrado) ]
+                                   [ fabAgregar ]
+```
+- `edtBusqueda`: `inputType=text`, `imeOptions=actionSearch`.
+- `fabAgregar`: abajo-derecha, icono `@android:drawable/ic_input_add` o vector propio, con `contentDescription`; `rcvUsuarios` con `clipToPadding=false` y padding inferior para no quedar tapado.
+- Estados: Cargando → progreso visible, `btnBuscar` y `fabAgregar` deshabilitados; Exito con lista → `rcvUsuarios` visible; Exito vacío → `txvVacio`; Error → Toast, se conserva la lista anterior.
+
+### 5.2 `item_usuario.xml`
+`MaterialCardView` (clickable, focusable) con `LinearLayout` horizontal: `imgUsuario` (56dp, circular vía `ShapeableImageView` con `shapeAppearanceOverlay` de Material `Material3.Corner.Full` / recorte circular) + columna vertical con `txvNombre` (`firstName`), `txvApellido` (`lastName`), `txvCorreo` (`email`).
+
+### 5.3 `AdaptadorUsuario`
+`RecyclerView.Adapter` con `ViewHolder(binding: ItemUsuarioBinding)`, lista interna, `actualizarUsuarios(List<Usuario>)` con `clear/addAll/notifyDataSetChanged`, y lambda `alSeleccionar: (Usuario) -> Unit`. Glide:
+```kotlin
+Glide.with(holder.binding.root).load(usuario.image)
+    .placeholder(R.drawable.ic_usuario).error(R.drawable.ic_usuario)
+    .circleCrop().into(holder.binding.imgUsuario)
+```
+Se necesita un vector `ic_usuario.xml` (drawable) para placeholder/error.
+
+### 5.4 `activity_detalle.xml`
+`ScrollView` (`id=main`, `fillViewport`) con `LinearLayout` vertical: `imgDetalle`, nombre completo, y filas etiqueta/valor (usuario, correo, teléfono, edad, género, nacimiento, dirección, empresa/cargo) como `TextView`; `progreso` centrado. Valores nulos se muestran como «No disponible» (`@string/no_disponible`).
+Intent: `putExtra("usuarioId", id)` desde `MainActivity`; se define constante `EXTRA_USUARIO_ID` en `DetalleActivity.companion`. Se lee con `getIntExtra(EXTRA_USUARIO_ID, -1)`.
+
+### 5.5 Diálogo de creación `dialog_crear_usuario.xml`
+`LinearLayout` vertical con `tilNombre/edtNombre` y `tilApellido/edtApellido` (`textCapWords`). Se infla con `DialogCrearUsuarioBinding`, `AlertDialog.Builder(this).setView(...)` con botones «Guardar» y «Cancelar». El listener de «Guardar» se asigna tras `show()` para que no cierre ante datos inválidos; se cierra al pasar a `Guardando`. Se evita doble envío deshabilitando el botón.
+
+## 6. Manifiesto
+```xml
+<uses-permission android:name="android.permission.INTERNET" />
+...
+<activity android:name=".MainActivity" exported="true" windowSoftInputMode="adjustResize">…LAUNCHER…</activity>
+<activity android:name=".DetalleActivity" android:exported="false" />
+```
+
+## 7. Dependencias (única adición a Gradle)
+En `gradle/libs.versions.toml` y `app/build.gradle.kts`:
+- `com.squareup.retrofit2:retrofit` y `converter-gson` → `3.0.0` (versión indicada en la guía).
+- `com.github.bumptech.glide:glide` → versión estable publicada hace más de 7 días (verificar al agregar; p. ej. 4.16.0).
+- `androidx.lifecycle:lifecycle-viewmodel-ktx` (y `lifecycle-runtime-ktx` si `lifecycleScope`/`repeatOnLifecycle` no llegan transitivamente) para ViewModel y corrutinas.
+`RecyclerView` y `ShapeableImageView` llegan con `material`. Sin plugins ni KSP.
+
+## 8. Strings nuevas
+`buscar`, `hint_buscar`, `sin_resultados`, `crear_usuario`, `nombre`, `apellido`, `guardar`, `cancelar`, `campo_requerido`, `usuario_creado` («Usuario creado con id %1$d»), `error_sin_conexion`, `error_servidor`, `error_respuesta_invalida`, `error_desconocido`, `error_id_invalido`, `no_disponible`, y etiquetas del detalle.
+
+## 9. Decisiones
+- ViewModel + `StateFlow`: justificado por consulta asíncrona con varios estados (guía §4).
+- Formulario de creación como diálogo: acción puntual de dos campos, sin pantalla extra.
+- Detalle consulta la API (no reutiliza el objeto de la lista) por requerimiento.
