@@ -77,7 +77,7 @@ Campos usados: `id`, `firstName`, `lastName`, `email`, `image`; en detalle se mu
 - No se agregan dependencias distintas a las solicitadas (Retrofit, Gson converter, Glide) y las mínimas de Lifecycle/corrutinas para el ViewModel.
 
 ## 6. Fuera de alcance
-Paginación, persistencia local, edición/eliminación, autenticación, orientación horizontal personalizada.
+Paginación, persistencia local, edición/eliminación, autenticación, soporte de orientación horizontal (la app se bloquea en vertical).
 
 ## 7. Casos de comprobación manual
 1. Abrir con internet: aparece progreso y luego la lista con foto, nombre, apellido y correo.
@@ -85,4 +85,4 @@ Paginación, persistencia local, edición/eliminación, autenticación, orientac
 3. Buscar «John»: la lista se reemplaza; buscar «zzzz»: estado vacío; buscar vacío: lista completa.
 4. Crear con campos vacíos: errores en los campos. Con datos: Toast con el id.
 5. Modo avión: abrir, buscar, abrir detalle y crear muestran Toast de error sin cerrar la app.
-6. Rotar la pantalla no cierra la app.
+6. La orientación está bloqueada en vertical: al girar el dispositivo la pantalla no rota.

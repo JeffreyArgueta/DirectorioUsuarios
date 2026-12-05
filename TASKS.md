@@ -56,7 +56,7 @@ Leyenda: `[ ]` pendiente. Puntos entre paréntesis = requerimiento de `SPEC.md`.
 ## Fase 7 – Verificación final
 - [ ] T7.1 Recorrer los casos de `SPEC.md` §7.
 - [ ] T7.2 Revisar lista de la guía: Activities registradas, IDs vs binding, teclado/insets, validación previa, estados vacíos y errores.
-- [ ] T7.3 Probar rotación de pantalla y modo oscuro.
+- [ ] T7.3 Probar que la orientación queda bloqueada en vertical y el modo oscuro.
 - [ ] T7.4 Confirmar que no se crearon ni modificaron pruebas automatizadas.
 
 ## Mapa de puntos
