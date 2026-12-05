@@ -3,6 +3,8 @@ package com.example.directoriousuarios.adaptadores
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
+import com.example.directoriousuarios.R
 import com.example.directoriousuarios.data.Usuario
 import com.example.directoriousuarios.databinding.ItemUsuarioBinding
 
@@ -25,6 +27,12 @@ class AdaptadorUsuario(
         holder.binding.txvNombre.text = usuario.firstName ?: ""
         holder.binding.txvApellido.text = usuario.lastName ?: ""
         holder.binding.txvCorreo.text = usuario.email ?: ""
+        Glide.with(holder.binding.root)
+            .load(usuario.image)
+            .placeholder(R.drawable.ic_usuario)
+            .error(R.drawable.ic_usuario)
+            .circleCrop()
+            .into(holder.binding.imgUsuario)
         holder.binding.root.setOnClickListener {
             alSeleccionar(usuario)
         }

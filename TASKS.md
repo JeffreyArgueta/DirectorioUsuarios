@@ -47,10 +47,10 @@ Leyenda: `[ ]` pendiente. Puntos entre paréntesis = requerimiento de `SPEC.md`.
 - [ ] T5.7 Probar: vacíos, éxito (Toast con id), sin internet.
 
 ## Fase 6 – Extra Glide
-- [ ] T6.1 Crear `res/drawable/ic_usuario.xml` (vector para placeholder/error).
-- [ ] T6.2 Añadir `ShapeableImageView` `imgUsuario` circular en `item_usuario.xml`.
-- [ ] T6.3 En `AdaptadorUsuario.onBindViewHolder`, cargar `usuario.image` con Glide (`placeholder`, `error`, `circleCrop`).
-- [ ] T6.4 (Opcional) Mostrar también la foto en `DetalleActivity` con Glide.
+- [x] T6.1 Crear `res/drawable/ic_usuario.xml` (vector para placeholder/error).
+- [x] T6.2 Añadir `ShapeableImageView` `imgUsuario` circular en `item_usuario.xml`.
+- [x] T6.3 En `AdaptadorUsuario.onBindViewHolder`, cargar `usuario.image` con Glide (`placeholder`, `error`, `circleCrop`).
+- [x] T6.4 (Opcional) Mostrar también la foto en `DetalleActivity` con Glide.
 - [ ] T6.5 Probar: fotos visibles y correctas al desplazarse.
 
 ## Fase 7 – Verificación final

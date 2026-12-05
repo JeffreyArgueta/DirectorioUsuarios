@@ -26,4 +26,5 @@
     <string name="cancelar">Cancelar</string>
     <string name="campo_requerido">Campo requerido</string>
     <string name="usuario_creado">Usuario creado con id %1$d</string>
+    <string name="foto_usuario">Foto del usuario</string>
 </resources>

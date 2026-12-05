@@ -11,6 +11,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import com.bumptech.glide.Glide
 import com.example.directoriousuarios.data.Usuario
 import com.example.directoriousuarios.databinding.ActivityDetalleBinding
 import kotlinx.coroutines.launch
@@ -104,6 +105,13 @@ class DetalleActivity : AppCompatActivity() {
             binding.txvNombreCompleto.text = getString(R.string.no_disponible)
             return
         }
+
+        Glide.with(this)
+            .load(usuario.image)
+            .placeholder(R.drawable.ic_usuario)
+            .error(R.drawable.ic_usuario)
+            .circleCrop()
+            .into(binding.imgDetalle)
 
         val nombre = "${usuario.firstName ?: ""} ${usuario.lastName ?: ""}".trim()
         binding.txvNombreCompleto.text = texto(nombre)
