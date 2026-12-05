@@ -16,19 +16,19 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.example.directoriousuarios.adaptadores.AdaptadorUsuario
+import com.example.directoriousuarios.adaptadores.AdaptadorPublicacion
 import com.example.directoriousuarios.databinding.ActivityMainBinding
 import com.example.directoriousuarios.databinding.DialogCrearUsuarioBinding
 import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
-    private val viewModel: UsuariosViewModel by viewModels()
+    private val viewModel: PublicacionesViewModel by viewModels()
     private var cargando = false
     private var guardando = false
-    private val adaptador = AdaptadorUsuario { usuario ->
+    private val adaptador = AdaptadorPublicacion { publicacion ->
         val intent = Intent(this, DetalleActivity::class.java)
-        intent.putExtra(DetalleActivity.EXTRA_USUARIO_ID, usuario.id)
+        intent.putExtra(DetalleActivity.EXTRA_PUBLICACION_ID, publicacion.id)
         startActivity(intent)
     }
 
@@ -39,14 +39,14 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
         ajustarInsets()
 
-        binding.rcvUsuarios.layoutManager = LinearLayoutManager(this)
-        binding.rcvUsuarios.adapter = adaptador
+        binding.rcvPublicaciones.layoutManager = LinearLayoutManager(this)
+        binding.rcvPublicaciones.adapter = adaptador
         binding.btnBuscar.setOnClickListener {
-            buscarUsuarios()
+            buscarPublicaciones()
         }
         binding.edtBusqueda.setOnEditorActionListener { _, accion, _ ->
             if (accion == EditorInfo.IME_ACTION_SEARCH) {
-                buscarUsuarios()
+                buscarPublicaciones()
                 true
             } else {
                 false
@@ -96,7 +96,7 @@ class MainActivity : AppCompatActivity() {
         binding.fabAgregar.isEnabled = !guardando
     }
 
-    private fun buscarUsuarios() {
+    private fun buscarPublicaciones() {
         val texto = binding.edtBusqueda.text?.toString() ?: ""
         val manager = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
         manager.hideSoftInputFromWindow(binding.edtBusqueda.windowToken, 0)
@@ -148,18 +148,18 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun mostrarEstado(estado: EstadoUsuarios) {
+    private fun mostrarEstado(estado: EstadoPublicaciones) {
         when (estado) {
-            is EstadoUsuarios.Cargando -> {
+            is EstadoPublicaciones.Cargando -> {
                 cargando = true
                 actualizarCarga()
                 binding.txvVacio.visibility = View.GONE
             }
-            is EstadoUsuarios.Exito -> {
+            is EstadoPublicaciones.Exito -> {
                 cargando = false
                 actualizarCarga()
-                adaptador.actualizarUsuarios(estado.usuarios)
-                if (estado.usuarios.isEmpty()) {
+                adaptador.actualizarPublicaciones(estado.publicaciones)
+                if (estado.publicaciones.isEmpty()) {
                     binding.txvVacio.visibility = View.VISIBLE
                 } else {
                     binding.txvVacio.visibility = View.GONE

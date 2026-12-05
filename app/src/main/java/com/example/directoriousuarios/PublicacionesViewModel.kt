@@ -2,8 +2,8 @@ package com.example.directoriousuarios
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.directoriousuarios.data.NuevoUsuario
-import com.example.directoriousuarios.data.Usuario
+import com.example.directoriousuarios.data.NuevaPublicacion
+import com.example.directoriousuarios.data.Publicacion
 import com.example.directoriousuarios.services.ClienteApi
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
@@ -12,9 +12,9 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-sealed interface EstadoUsuarios {
-    data object Cargando : EstadoUsuarios
-    data class Exito(val usuarios: List<Usuario>) : EstadoUsuarios
+sealed interface EstadoPublicaciones {
+    data object Cargando : EstadoPublicaciones
+    data class Exito(val publicaciones: List<Publicacion>) : EstadoPublicaciones
 }
 
 sealed interface EstadoCreacion {
@@ -24,58 +24,58 @@ sealed interface EstadoCreacion {
     data class Fallo(val mensaje: Int) : EstadoCreacion
 }
 
-class UsuariosViewModel : ViewModel() {
-    private val _estado = MutableStateFlow<EstadoUsuarios>(EstadoUsuarios.Cargando)
-    val estado: StateFlow<EstadoUsuarios> = _estado.asStateFlow()
+class PublicacionesViewModel : ViewModel() {
+    private val _estado = MutableStateFlow<EstadoPublicaciones>(EstadoPublicaciones.Cargando)
+    val estado: StateFlow<EstadoPublicaciones> = _estado.asStateFlow()
 
     private val _mensajeError = MutableStateFlow<Int?>(null)
     val mensajeError: StateFlow<Int?> = _mensajeError.asStateFlow()
     private val _estadoCreacion = MutableStateFlow<EstadoCreacion>(EstadoCreacion.Inactivo)
     val estadoCreacion: StateFlow<EstadoCreacion> = _estadoCreacion.asStateFlow()
     private var trabajo: Job? = null
-    private var ultimosUsuarios: List<Usuario> = emptyList()
+    private var ultimasPublicaciones: List<Publicacion> = emptyList()
 
     init {
-        cargarUsuarios()
+        cargarPublicaciones()
     }
 
-    fun cargarUsuarios() {
-        ejecutar { ClienteApi.servicio.listar().users }
+    fun cargarPublicaciones() {
+        ejecutar { ClienteApi.servicio.listar().posts }
     }
 
     fun buscar(texto: String) {
         val consulta = texto.trim()
         if (consulta.isEmpty()) {
-            cargarUsuarios()
+            cargarPublicaciones()
             return
         }
-        ejecutar { ClienteApi.servicio.buscar(consulta).users }
+        ejecutar { ClienteApi.servicio.buscar(consulta).posts }
     }
 
-    private fun ejecutar(consulta: suspend () -> List<Usuario>?) {
+    private fun ejecutar(consulta: suspend () -> List<Publicacion>?) {
         trabajo?.cancel()
         trabajo = viewModelScope.launch {
-            _estado.value = EstadoUsuarios.Cargando
+            _estado.value = EstadoPublicaciones.Cargando
             try {
-                ultimosUsuarios = consulta() ?: emptyList()
-                _estado.value = EstadoUsuarios.Exito(ultimosUsuarios)
+                ultimasPublicaciones = consulta() ?: emptyList()
+                _estado.value = EstadoPublicaciones.Exito(ultimasPublicaciones)
             } catch (error: CancellationException) {
                 throw error
             } catch (error: Exception) {
-                _estado.value = EstadoUsuarios.Exito(ultimosUsuarios)
+                _estado.value = EstadoPublicaciones.Exito(ultimasPublicaciones)
                 _mensajeError.value = mensajeDeError(error)
             }
         }
     }
 
-    fun crear(nombre: String, apellido: String) {
+    fun crear(titulo: String, contenido: String) {
         if (_estadoCreacion.value == EstadoCreacion.Guardando) {
             return
         }
         viewModelScope.launch {
             _estadoCreacion.value = EstadoCreacion.Guardando
             try {
-                val creado = ClienteApi.servicio.crear(NuevoUsuario(nombre, apellido))
+                val creado = ClienteApi.servicio.crear(NuevaPublicacion(titulo, contenido, 1))
                 _estadoCreacion.value = EstadoCreacion.Creado(creado.id)
             } catch (error: CancellationException) {
                 throw error
