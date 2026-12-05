@@ -5,4 +5,16 @@
     <string name="error_servidor">El servidor devolvió un error. Inténtalo más tarde.</string>
     <string name="error_respuesta_invalida">La respuesta del servidor no es válida.</string>
     <string name="error_desconocido">Ocurrió un error inesperado.</string>
+    <string name="error_id_invalido">No se pudo identificar al usuario.</string>
+    <string name="no_disponible">No disponible</string>
+    <string name="titulo_detalle">Detalle del usuario</string>
+    <string name="etiqueta_usuario">Usuario</string>
+    <string name="etiqueta_correo">Correo</string>
+    <string name="etiqueta_telefono">Teléfono</string>
+    <string name="etiqueta_edad">Edad</string>
+    <string name="etiqueta_genero">Género</string>
+    <string name="etiqueta_nacimiento">Fecha de nacimiento</string>
+    <string name="etiqueta_direccion">Dirección</string>
+    <string name="etiqueta_empresa">Empresa</string>
+    <string name="etiqueta_cargo">Cargo</string>
 </resources>

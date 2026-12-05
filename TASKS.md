@@ -21,12 +21,12 @@ Leyenda: `[ ]` pendiente. Puntos entre paréntesis = requerimiento de `SPEC.md`.
 - [ ] T2.7 Probar: lista con internet; modo avión muestra Toast y no cierra.
 
 ## Fase 3 – Detalle (RF3, 2 pts)
-- [ ] T3.1 Strings de etiquetas del detalle y `no_disponible`, `error_id_invalido`.
-- [ ] T3.2 Crear `activity_detalle.xml` (ScrollView + LinearLayout, `imgDetalle`, textos, `progreso`).
-- [ ] T3.3 Crear `EstadoDetalle` y `DetalleViewModel.cargar(id)`.
-- [ ] T3.4 Crear `DetalleActivity` (lee `EXTRA_USUARIO_ID`, valida, observa estado, rellena vistas, nulos → «No disponible»).
-- [ ] T3.5 Registrar `DetalleActivity` (`exported="false"`) en el manifiesto.
-- [ ] T3.6 En `MainActivity`, el click del adaptador lanza `Intent(this, DetalleActivity::class.java).putExtra(...)`.
+- [x] T3.1 Strings de etiquetas del detalle y `no_disponible`, `error_id_invalido`.
+- [x] T3.2 Crear `activity_detalle.xml` (ScrollView + LinearLayout, `imgDetalle`, textos, `progreso`).
+- [x] T3.3 Crear `EstadoDetalle` y `DetalleViewModel.cargar(id)`.
+- [x] T3.4 Crear `DetalleActivity` (lee `EXTRA_USUARIO_ID`, valida, observa estado, rellena vistas, nulos → «No disponible»).
+- [x] T3.5 Registrar `DetalleActivity` (`exported="false"`) en el manifiesto.
+- [x] T3.6 En `MainActivity`, el click del adaptador lanza `Intent(this, DetalleActivity::class.java).putExtra(...)`.
 - [ ] T3.7 Probar: el detalle coincide con la fila; error de red muestra Toast.
 
 ## Fase 4 – Búsqueda (RF4, 1.5 pts)

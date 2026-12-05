@@ -1,5 +1,6 @@
 package com.example.directoriousuarios
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
@@ -20,6 +21,9 @@ class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private val viewModel: UsuariosViewModel by viewModels()
     private val adaptador = AdaptadorUsuario { usuario ->
+        val intent = Intent(this, DetalleActivity::class.java)
+        intent.putExtra(DetalleActivity.EXTRA_USUARIO_ID, usuario.id)
+        startActivity(intent)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
