@@ -149,6 +149,8 @@ Cada persona es un gafete de congreso. Material 3 sigue gobernando estructura, n
 
 **Detalle.** Gafete grande (banda, foto de 128 dp, nombre en `HeadlineLarge`) y debajo los datos como pares etiqueta (`CampoEtiqueta`, 13 sp, mayúsculas, tinta suave) y valor (cuerpo).
 
-**Pantalla principal.** Encabezado con `app_name` (`HeadlineMedium`), búsqueda estándar, lista de gafetes y FAB.
+**Pantalla principal.** Búsqueda estándar, lista de gafetes y FAB; sin encabezado propio.
+
+**Diálogo de crear.** `MaterialAlertDialogBuilder` con el tema `ThemeOverlay.Directorio.Dialogo` (esquinas 16 dp). El diálogo es un gafete en blanco: banda cobalto con ranura (`bg_banda_dialogo`), título «Crear usuario» en `HeadlineMedium` y los campos Nombre y Apellido.
 
 **Restricciones respetadas.** Sin dependencias nuevas (fuentes y colores son recursos), modo claro y oscuro con paleta propia, funciones y textos sin cambios.

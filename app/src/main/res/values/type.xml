@@ -64,4 +64,19 @@
         <item name="strokeColor">?attr/colorOutlineVariant</item>
         <item name="strokeWidth">1dp</item>
     </style>
+
+    <style name="ThemeOverlay.Directorio.Dialogo" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="alertDialogStyle">@style/MaterialAlertDialog.Directorio</item>
+    </style>
+
+    <style name="MaterialAlertDialog.Directorio" parent="MaterialAlertDialog.Material3">
+        <item name="shapeAppearance">@style/ShapeAppearance.Directorio.Dialogo</item>
+        <item name="shapeAppearanceOverlay">@null</item>
+        <item name="backgroundTint">?attr/colorSurface</item>
+    </style>
+
+    <style name="ShapeAppearance.Directorio.Dialogo" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">16dp</item>
+    </style>
 </resources>

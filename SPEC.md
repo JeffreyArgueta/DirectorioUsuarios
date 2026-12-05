@@ -86,7 +86,7 @@ Campos usados: `id`, `firstName`, `lastName`, `email`, `image`; en detalle se mu
 - Foto en placa de esquinas redondeadas con el tono del gafete a baja opacidad (reemplaza el recorte circular).
 - Tema Material 3 propio: tinta azul marino, papel frío, primario cobalto; modo oscuro con paleta propia (no inversión). Tarjetas con borde fino sin elevación; botón flotante en color primario sólido.
 - El detalle muestra un gafete grande (banda, foto y nombre) y los datos como campos con etiqueta pequeña en mayúsculas sobre el valor.
-- La pantalla principal muestra el nombre de la app como encabezado.
+- El diálogo de crear usuario es un gafete en blanco: banda cobalto con ranura, título en condensada y los dos campos.
 - No cambian funciones ni textos existentes; contraste de texto ≥ 4.5:1 en claro y oscuro.
 
 ## 5. Requisitos no funcionales

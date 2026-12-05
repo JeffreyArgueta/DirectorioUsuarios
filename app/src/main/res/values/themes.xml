@@ -27,6 +27,7 @@
         <item name="textAppearanceBodySmall">@style/TextAppearance.Directorio.CuerpoChico</item>
         <item name="textAppearanceLabelLarge">@style/TextAppearance.Directorio.Etiqueta</item>
         <item name="textAppearanceLabelMedium">@style/TextAppearance.Directorio.Etiqueta</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.Directorio.Dialogo</item>
         <item name="materialCardViewStyle">@style/Widget.Directorio.Card</item>
         <item name="floatingActionButtonStyle">@style/Widget.Material3.FloatingActionButton.Primary</item>
     </style>

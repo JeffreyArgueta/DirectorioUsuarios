@@ -73,7 +73,7 @@ Leyenda: `[ ]` pendiente. Puntos entre paréntesis = requerimiento de `SPEC.md`.
 - [x] T9.3 Colores `gf_*` (claro y oscuro) y seis `gafete_*`; tema Material 3 en `themes.xml`; borrar `values-night/themes.xml`.
 - [x] T9.4 `type.xml`: apariencias de texto y estilo de tarjeta (borde fino, sin elevación).
 - [x] T9.5 Drawables `bg_ranura` y `bg_foto`; icono del «+» en `colorOnPrimary`.
-- [x] T9.6 `item_usuario.xml` y `activity_detalle.xml` con banda, ranura, foto en placa y campos etiquetados; encabezado en `activity_main.xml`.
+- [x] T9.6 `item_usuario.xml` y `activity_detalle.xml` con banda, ranura, foto en placa y campos etiquetados; diálogo `dialog_crear_usuario.xml` con banda cobalto, título y campos, abierto con `MaterialAlertDialogBuilder`.
 - [x] T9.7 `colorGafete(id)` en `Formato.kt`; adaptador y detalle pintan banda y placa; foto con `CenterCrop` + `RoundedCorners` (Glide, sin dependencias nuevas).
 - [x] T9.8 Documentar la identidad visual en `DESIGN.md`.
 - [ ] T9.9 Probar: lista, detalle, diálogo, estados (cargando, vacío, error), modo oscuro y fuente grande.

@@ -1,6 +1,7 @@
 package com.example.directoriousuarios
 
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.os.Bundle
 import android.view.View
 import android.view.inputmethod.EditorInfo
@@ -10,6 +11,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.Lifecycle
@@ -17,6 +19,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.example.directoriousuarios.adaptadores.AdaptadorUsuario
 import com.example.directoriousuarios.databinding.ActivityMainBinding
 import com.example.directoriousuarios.databinding.DialogCrearUsuarioBinding
@@ -76,12 +79,13 @@ class MainActivity : AppCompatActivity() {
 
     private fun mostrarDialogoCrear() {
         val dialogBinding = DialogCrearUsuarioBinding.inflate(layoutInflater)
-        val dialogo = AlertDialog.Builder(this)
-            .setTitle(R.string.crear_usuario)
+        val dialogo = MaterialAlertDialogBuilder(this)
             .setView(dialogBinding.root)
             .setPositiveButton(R.string.guardar, null)
             .setNegativeButton(R.string.cancelar, null)
             .create()
+        dialogBinding.bandaGafete.backgroundTintList =
+            ColorStateList.valueOf(ContextCompat.getColor(this, R.color.gafete_cobalto))
         dialogo.show()
 
         dialogo.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
