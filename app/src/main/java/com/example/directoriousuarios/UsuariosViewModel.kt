@@ -2,6 +2,7 @@ package com.example.directoriousuarios
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.directoriousuarios.data.NuevoUsuario
 import com.example.directoriousuarios.data.Usuario
 import com.example.directoriousuarios.services.ClienteApi
 import kotlinx.coroutines.CancellationException
@@ -16,12 +17,21 @@ sealed interface EstadoUsuarios {
     data class Exito(val usuarios: List<Usuario>) : EstadoUsuarios
 }
 
+sealed interface EstadoCreacion {
+    data object Inactivo : EstadoCreacion
+    data object Guardando : EstadoCreacion
+    data class Creado(val id: Int) : EstadoCreacion
+    data class Fallo(val mensaje: Int) : EstadoCreacion
+}
+
 class UsuariosViewModel : ViewModel() {
     private val _estado = MutableStateFlow<EstadoUsuarios>(EstadoUsuarios.Cargando)
     val estado: StateFlow<EstadoUsuarios> = _estado.asStateFlow()
 
     private val _mensajeError = MutableStateFlow<Int?>(null)
     val mensajeError: StateFlow<Int?> = _mensajeError.asStateFlow()
+    private val _estadoCreacion = MutableStateFlow<EstadoCreacion>(EstadoCreacion.Inactivo)
+    val estadoCreacion: StateFlow<EstadoCreacion> = _estadoCreacion.asStateFlow()
     private var trabajo: Job? = null
     private var ultimosUsuarios: List<Usuario> = emptyList()
 
@@ -56,6 +66,27 @@ class UsuariosViewModel : ViewModel() {
                 _mensajeError.value = mensajeDeError(error)
             }
         }
+    }
+
+    fun crear(nombre: String, apellido: String) {
+        if (_estadoCreacion.value == EstadoCreacion.Guardando) {
+            return
+        }
+        viewModelScope.launch {
+            _estadoCreacion.value = EstadoCreacion.Guardando
+            try {
+                val creado = ClienteApi.servicio.crear(NuevoUsuario(nombre, apellido))
+                _estadoCreacion.value = EstadoCreacion.Creado(creado.id)
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                _estadoCreacion.value = EstadoCreacion.Fallo(mensajeDeError(error))
+            }
+        }
+    }
+
+    fun consumirCreacion() {
+        _estadoCreacion.value = EstadoCreacion.Inactivo
     }
 
     fun consumirError() {

@@ -8,6 +8,7 @@ import android.view.inputmethod.InputMethodManager
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -17,11 +18,14 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.directoriousuarios.adaptadores.AdaptadorUsuario
 import com.example.directoriousuarios.databinding.ActivityMainBinding
+import com.example.directoriousuarios.databinding.DialogCrearUsuarioBinding
 import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private val viewModel: UsuariosViewModel by viewModels()
+    private var cargando = false
+    private var guardando = false
     private val adaptador = AdaptadorUsuario { usuario ->
         val intent = Intent(this, DetalleActivity::class.java)
         intent.putExtra(DetalleActivity.EXTRA_USUARIO_ID, usuario.id)
@@ -48,7 +52,48 @@ class MainActivity : AppCompatActivity() {
                 false
             }
         }
+        binding.fabAgregar.setOnClickListener {
+            mostrarDialogoCrear()
+        }
         observarEstado()
+    }
+
+    private fun mostrarDialogoCrear() {
+        val dialogBinding = DialogCrearUsuarioBinding.inflate(layoutInflater)
+        val dialogo = AlertDialog.Builder(this)
+            .setTitle(R.string.crear_usuario)
+            .setView(dialogBinding.root)
+            .setPositiveButton(R.string.guardar, null)
+            .setNegativeButton(R.string.cancelar, null)
+            .create()
+        dialogo.show()
+
+        dialogo.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+            val nombre = (dialogBinding.edtNombre.text?.toString() ?: "").trim()
+            val apellido = (dialogBinding.edtApellido.text?.toString() ?: "").trim()
+            dialogBinding.tilNombre.error = null
+            dialogBinding.tilApellido.error = null
+
+            if (nombre.isEmpty()) {
+                dialogBinding.tilNombre.error = getString(R.string.campo_requerido)
+            }
+            if (apellido.isEmpty()) {
+                dialogBinding.tilApellido.error = getString(R.string.campo_requerido)
+            }
+            if (nombre.isEmpty() || apellido.isEmpty()) {
+                return@setOnClickListener
+            }
+
+            viewModel.crear(nombre, apellido)
+            dialogo.dismiss()
+        }
+    }
+
+    private fun actualizarCarga() {
+        val ocupado = cargando || guardando
+        binding.progreso.visibility = if (ocupado) View.VISIBLE else View.GONE
+        binding.btnBuscar.isEnabled = !cargando
+        binding.fabAgregar.isEnabled = !guardando
     }
 
     private fun buscarUsuarios() {
@@ -87,6 +132,11 @@ class MainActivity : AppCompatActivity() {
                     }
                 }
                 launch {
+                    viewModel.estadoCreacion.collect { estado ->
+                        mostrarCreacion(estado)
+                    }
+                }
+                launch {
                     viewModel.mensajeError.collect { mensaje ->
                         if (mensaje != null) {
                             Toast.makeText(this@MainActivity, getString(mensaje), Toast.LENGTH_LONG).show()
@@ -101,13 +151,13 @@ class MainActivity : AppCompatActivity() {
     private fun mostrarEstado(estado: EstadoUsuarios) {
         when (estado) {
             is EstadoUsuarios.Cargando -> {
-                binding.progreso.visibility = View.VISIBLE
-                binding.btnBuscar.isEnabled = false
+                cargando = true
+                actualizarCarga()
                 binding.txvVacio.visibility = View.GONE
             }
             is EstadoUsuarios.Exito -> {
-                binding.progreso.visibility = View.GONE
-                binding.btnBuscar.isEnabled = true
+                cargando = false
+                actualizarCarga()
                 adaptador.actualizarUsuarios(estado.usuarios)
                 if (estado.usuarios.isEmpty()) {
                     binding.txvVacio.visibility = View.VISIBLE
@@ -116,5 +166,27 @@ class MainActivity : AppCompatActivity() {
                 }
             }
         }
+    }
+
+    private fun mostrarCreacion(estado: EstadoCreacion) {
+        when (estado) {
+            is EstadoCreacion.Inactivo -> {
+                guardando = false
+            }
+            is EstadoCreacion.Guardando -> {
+                guardando = true
+            }
+            is EstadoCreacion.Creado -> {
+                guardando = false
+                Toast.makeText(this, getString(R.string.usuario_creado, estado.id), Toast.LENGTH_LONG).show()
+                viewModel.consumirCreacion()
+            }
+            is EstadoCreacion.Fallo -> {
+                guardando = false
+                Toast.makeText(this, getString(estado.mensaje), Toast.LENGTH_LONG).show()
+                viewModel.consumirCreacion()
+            }
+        }
+        actualizarCarga()
     }
 }

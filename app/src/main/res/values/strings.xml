@@ -19,4 +19,11 @@
     <string name="etiqueta_cargo">Cargo</string>
     <string name="hint_buscar">Buscar usuario</string>
     <string name="accion_buscar">Buscar</string>
+    <string name="crear_usuario">Crear usuario</string>
+    <string name="etiqueta_nombre">Nombre</string>
+    <string name="etiqueta_apellido">Apellido</string>
+    <string name="guardar">Guardar</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="campo_requerido">Campo requerido</string>
+    <string name="usuario_creado">Usuario creado con id %1$d</string>
 </resources>

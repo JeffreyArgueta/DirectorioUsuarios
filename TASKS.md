@@ -38,12 +38,12 @@ Leyenda: `[ ]` pendiente. Puntos entre paréntesis = requerimiento de `SPEC.md`.
 - [ ] T4.6 Probar: «John», sin resultados, vacío.
 
 ## Fase 5 – Crear (RF5, 1 pt)
-- [ ] T5.1 Strings: `crear_usuario`, `nombre`, `apellido`, `guardar`, `cancelar`, `campo_requerido`, `usuario_creado`.
-- [ ] T5.2 Crear `dialog_crear_usuario.xml` (`tilNombre/edtNombre`, `tilApellido/edtApellido`).
-- [ ] T5.3 Agregar `fabAgregar` a `activity_main.xml` (con `contentDescription`, sin tapar la última fila).
-- [ ] T5.4 `UsuariosViewModel.crear()` y `EstadoCreacion` (`Inactivo`, `Guardando`, `Creado(id)`, `Fallo(mensaje)`) + `consumirCreacion()`.
-- [ ] T5.5 `MainActivity.mostrarDialogoCrear()`: validar tras `show()` sin cerrar con errores; enviar `crear()`.
-- [ ] T5.6 Observar `estadoCreacion`: Toast con el id o con el error; llamar `consumirCreacion()`.
+- [x] T5.1 Strings: `crear_usuario`, `nombre`, `apellido`, `guardar`, `cancelar`, `campo_requerido`, `usuario_creado`.
+- [x] T5.2 Crear `dialog_crear_usuario.xml` (`tilNombre/edtNombre`, `tilApellido/edtApellido`).
+- [x] T5.3 Agregar `fabAgregar` a `activity_main.xml` (con `contentDescription`, sin tapar la última fila).
+- [x] T5.4 `UsuariosViewModel.crear()` y `EstadoCreacion` (`Inactivo`, `Guardando`, `Creado(id)`, `Fallo(mensaje)`) + `consumirCreacion()`.
+- [x] T5.5 `MainActivity.mostrarDialogoCrear()`: validar tras `show()` sin cerrar con errores; enviar `crear()`.
+- [x] T5.6 Observar `estadoCreacion`: Toast con el id o con el error; llamar `consumirCreacion()`.
 - [ ] T5.7 Probar: vacíos, éxito (Toast con id), sin internet.
 
 ## Fase 6 – Extra Glide
