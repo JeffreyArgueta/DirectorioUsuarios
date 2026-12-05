@@ -51,10 +51,10 @@ Leyenda: `[ ]` pendiente. Puntos entre paréntesis = requerimiento de `SPEC.md`.
 - [ ] T6.7 Probar: publicación con comentarios, sin comentarios, modo avión.
 
 ## Fase 7 – Limpieza y verificación final
-- [ ] T7.1 Quitar Glide de `gradle/libs.versions.toml` y `app/build.gradle.kts`.
-- [ ] T7.2 Eliminar `drawable/ic_usuario.xml` y strings sin uso (`foto_usuario`, `etiqueta_usuario`, `etiqueta_correo`, `etiqueta_telefono`, `etiqueta_edad`, `etiqueta_genero`, `etiqueta_nacimiento`, `etiqueta_direccion`, `etiqueta_empresa`, `etiqueta_cargo`, `etiqueta_nombre`, `etiqueta_apellido`, `usuario_creado`).
-- [ ] T7.3 `app_name` → «Directorio Publicaciones».
-- [ ] T7.4 Búsqueda global de restos: `Usuario`, `usuario`, `users`, `Glide`, `imgUsuario`.
+- [x] T7.1 Quitar Glide de `gradle/libs.versions.toml` y `app/build.gradle.kts`.
+- [x] T7.2 Eliminar `drawable/ic_usuario.xml` y strings sin uso (`foto_usuario`, `etiqueta_usuario`, `etiqueta_correo`, `etiqueta_telefono`, `etiqueta_edad`, `etiqueta_genero`, `etiqueta_nacimiento`, `etiqueta_direccion`, `etiqueta_empresa`, `etiqueta_cargo`, `etiqueta_nombre`, `etiqueta_apellido`, `usuario_creado`).
+- [x] T7.3 `app_name` → «Directorio Publicaciones».
+- [x] T7.4 Búsqueda global de restos: `Usuario`, `usuario`, `users`, `Glide`, `imgUsuario`.
 - [ ] T7.5 Ejecutar Lint y compilar debug y release; revisar advertencias nuevas.
 - [ ] T7.6 Recorrer los casos de `SPEC.md` §8 y la lista de la guía (Activities registradas, IDs vs binding, teclado/insets, validación previa, estados vacíos y errores).
 - [ ] T7.7 Confirmar que no se crearon ni modificaron pruebas automatizadas.

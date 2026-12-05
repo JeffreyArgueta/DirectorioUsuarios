@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Directorio Usuarios</string>
+    <string name="app_name">Directorio Publicaciones</string>
     <string name="sin_resultados">No se encontraron publicaciones</string>
     <string name="error_sin_conexion">Sin conexión a internet. Revisa tu red e inténtalo de nuevo.</string>
     <string name="error_servidor">El servidor devolvió un error. Inténtalo más tarde.</string>
@@ -7,25 +7,13 @@
     <string name="error_desconocido">Ocurrió un error inesperado.</string>
     <string name="error_id_invalido">No se pudo identificar la publicación.</string>
     <string name="no_disponible">No disponible</string>
-    <string name="etiqueta_usuario">Usuario</string>
-    <string name="etiqueta_correo">Correo</string>
-    <string name="etiqueta_telefono">Teléfono</string>
-    <string name="etiqueta_edad">Edad</string>
-    <string name="etiqueta_genero">Género</string>
-    <string name="etiqueta_nacimiento">Fecha de nacimiento</string>
-    <string name="etiqueta_direccion">Dirección</string>
-    <string name="etiqueta_empresa">Empresa</string>
-    <string name="etiqueta_cargo">Cargo</string>
     <string name="hint_buscar">Buscar publicación</string>
     <string name="accion_buscar">Buscar</string>
     <string name="crear_publicacion">Crear publicación</string>
-    <string name="etiqueta_nombre">Nombre</string>
-    <string name="etiqueta_apellido">Apellido</string>
     <string name="guardar">Guardar</string>
     <string name="cancelar">Cancelar</string>
     <string name="campo_requerido">Campo requerido</string>
     <string name="publicacion_creada">Publicación creada con id %1$d</string>
-    <string name="foto_usuario">Foto del usuario</string>
     <string name="vistas">Vistas: %1$d</string>
     <string name="sin_etiquetas">Sin etiquetas</string>
     <string name="etiqueta_titulo">Título</string>
